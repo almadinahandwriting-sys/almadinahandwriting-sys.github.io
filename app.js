@@ -371,33 +371,114 @@
     if (e.key === 'Escape') closeAllModals();
   });
 
+  /* Inline Reel Playback: pauses marquee right in place & plays inside card */
+  const reelMarqueeWrap = document.getElementById('reelMarqueeWrap');
+  const reelMarqueeTrack = document.getElementById('reelMarqueeTrack');
+  let activeReelCard = null;
+
+  function stopInlineReel() {
+    if (activeReelCard) {
+      activeReelCard.classList.remove('is-inline-playing');
+      activeReelCard.querySelector('.reel-inline-player')?.remove();
+      activeReelCard = null;
+    }
+    if (reelMarqueeTrack) {
+      reelMarqueeTrack.classList.remove('is-playing');
+    }
+  }
+
+  function startInlineReel(card) {
+    if (!card || card === activeReelCard) return;
+    stopInlineReel();
+
+    activeReelCard = card;
+    card.classList.add('is-inline-playing');
+    if (reelMarqueeTrack) {
+      reelMarqueeTrack.classList.add('is-playing');
+    }
+
+    const player = document.createElement('div');
+    player.className = 'reel-inline-player';
+    player.addEventListener('click', (ev) => ev.stopPropagation());
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'reel-inline-close';
+    closeBtn.setAttribute('aria-label', 'ভিডিও বন্ধ করুন');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      stopInlineReel();
+    });
+    player.appendChild(closeBtn);
+
+    const loader = document.createElement('div');
+    loader.className = 'video-loading-shimmer';
+    loader.innerHTML = '<span class="video-spinner"></span><span style="font-size:0.78rem;">লোড হচ্ছে...</span>';
+    player.appendChild(loader);
+
+    const cardWidth = Math.max(196, Math.round(card.clientWidth || 210));
+    const baseEmbed = card.dataset.reelEmbed || '';
+    const embedSrc = baseEmbed + (baseEmbed.includes('width=') ? '' : `&width=${cardWidth}`);
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'reel-inline-iframe is-loading';
+    iframe.src = embedSrc;
+    iframe.title = card.dataset.reelTitle || 'ভিডিও';
+    iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen; web-share';
+    iframe.allowFullscreen = true;
+    iframe.addEventListener('load', () => {
+      iframe.classList.remove('is-loading');
+      loader.remove();
+    });
+    player.appendChild(iframe);
+
+    const fbLink = document.createElement('a');
+    fbLink.className = 'reel-inline-fb';
+    fbLink.href = card.dataset.reelUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/';
+    fbLink.target = '_blank';
+    fbLink.rel = 'noopener noreferrer';
+    fbLink.textContent = 'Facebook-এ বড় করে দেখুন ↗';
+    player.appendChild(fbLink);
+
+    card.appendChild(player);
+  }
+
   document.querySelectorAll('.reel-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      if (!reelModal || !reelFrameHost) return;
-      if (reelModalTitle) reelModalTitle.textContent = card.dataset.reelTitle || 'ভিডিও';
-      if (reelDirectFb) reelDirectFb.href = card.dataset.reelUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/';
-      reelFrameHost.innerHTML = '';
-
-      const loader = document.createElement('div');
-      loader.className = 'video-loading-shimmer reel-loader';
-      loader.innerHTML = '<span class="video-spinner"></span><span>ভিডিও লোড হচ্ছে...</span>';
-      reelFrameHost.appendChild(loader);
-
-      const iframe = document.createElement('iframe');
-      iframe.className = 'modal-reel-frame is-loading';
-      iframe.src = card.dataset.reelEmbed || '';
-      iframe.title = card.dataset.reelTitle || 'ভিডিও';
-      iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen; web-share';
-      iframe.allowFullscreen = true;
-      iframe.addEventListener('load', () => {
-        iframe.classList.remove('is-loading');
-        loader.remove();
-      });
-      reelFrameHost.appendChild(iframe);
-      reelModal.hidden = false;
-      document.body.style.overflow = 'hidden';
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.reel-inline-player')) return;
+      startInlineReel(card);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        startInlineReel(card);
+      }
     });
   });
+
+  // Clicking outside the playing reel card stops video & resumes marquee smoothly
+  document.addEventListener('click', (e) => {
+    if (activeReelCard && !e.target.closest('.reel-card.is-inline-playing')) {
+      stopInlineReel();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeReelCard) stopInlineReel();
+  });
+
+  // Stop inline reel automatically if user scrolls far away from the section
+  if (reelMarqueeWrap && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting && activeReelCard) {
+          stopInlineReel();
+        }
+      },
+      { threshold: 0 }
+    ).observe(reelMarqueeWrap);
+  }
 
   document.querySelectorAll('[data-zoom]').forEach((btn) => {
     btn.addEventListener('click', () => {
