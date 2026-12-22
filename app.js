@@ -723,13 +723,19 @@
   }
 
   function getSelectedBooks() {
+    const origin = window.location.origin || 'https://almadinahandwriting-sys.github.io';
     return bookCards
       .filter((c) => c.classList.contains('selected'))
-      .map((c) => ({
-        id: c.dataset.bookId || '',
-        name: c.dataset.bookName || '',
-        price: Number(c.dataset.bookPrice) || 100,
-      }));
+      .map((c) => {
+        const imgEl = c.querySelector('.book-cover-btn img');
+        const imgPath = imgEl?.getAttribute('src') || '/assets/books/book_bangla_thumb.webp';
+        return {
+          id: c.dataset.bookId || '',
+          name: c.dataset.bookName || '',
+          price: Number(c.dataset.bookPrice) || 100,
+          imageUrl: imgPath.startsWith('http') ? imgPath : `${origin}${imgPath}`,
+        };
+      });
   }
 
   function calcBookPricing(selected) {
@@ -880,6 +886,8 @@
       address,
       orderType: orderTypeLabel,
       books: booksListText,
+      bookImages: selected.map((b) => b.imageUrl),
+      primaryImageUrl: selected[0]?.imageUrl || '',
       quantity: pricing.count,
       totalPrice: `${enToBnDigits(pricing.total)} টাকা`,
       totalNumeric: pricing.total,

@@ -1,44 +1,63 @@
 /**
- * Al Madina Handwriting Academy — Automatic Google Sheets + Gmail Sync
- * Supports BOTH:
- *   1. Course Enrollments (Tab: "কোর্স ভর্তি")
- *   2. Book Orders — 100 BDT each / 400 BDT 5-book package (Tab: "বই অর্ডার")
+ * Al Madina Handwriting Academy — Automatic Dual Google Sheets + Gmail Sync
+ *
+ * 1. Course Enrollments -> Separate Google Sheet (COURSE_SHEET_ID)
+ * 2. Book Orders (with live book cover =IMAGE() thumbnails!) -> Separate Google Sheet (BOOK_ORDER_SHEET_ID)
+ * 3. Instant HTML Gmail alerts to ADMIN_GMAIL for both!
  */
 
 const ADMIN_GMAIL = 'almadinahandwriting@gmail.com';
-const ENROLL_SHEET_NAME = 'কোর্স ভর্তি';
-const BOOK_SHEET_NAME = 'বই অর্ডার';
+
+// Replace with your two separate Google Sheet IDs (auto-filled once Sheets are created)
+const COURSE_SHEET_ID = 'PUT_COURSE_SHEET_ID_HERE';
+const BOOK_ORDER_SHEET_ID = 'PUT_BOOK_ORDER_SHEET_ID_HERE';
 
 const ENROLL_STATUSES = ['নতুন', 'কল করা হয়েছে', 'কনফার্মড', 'বই পাঠানো হয়েছে', 'বাতিল'];
-const BOOK_STATUSES = ['নতুন অর্ডার', 'কল করা হয়েছে', 'কনফার্মড', 'প্যাকেজিং হয়েছে', 'কুরিয়ারে পাঠানো হয়েছে', 'ডেলিভারি সম্পন্ন', 'বাতিল'];
+const BOOK_STATUSES = [
+  'নতুন অর্ডার',
+  'কল করা হয়েছে',
+  'কনফার্মড',
+  'প্যাকেজিং হয়েছে',
+  'কুরিয়ারে পাঠানো হয়েছে',
+  'ডেলিভারি সম্পন্ন',
+  'বাতিল',
+];
 
-function setupSheets() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+function getCourseSheet() {
+  const ss = COURSE_SHEET_ID && !COURSE_SHEET_ID.startsWith('PUT_')
+    ? SpreadsheetApp.openById(COURSE_SHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheets()[0];
+}
 
-  const enrollHeaders = [
+function getBookOrderSheet() {
+  const ss = BOOK_ORDER_SHEET_ID && !BOOK_ORDER_SHEET_ID.startsWith('PUT_')
+    ? SpreadsheetApp.openById(BOOK_ORDER_SHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheets()[0];
+}
+
+function setupBothSheets() {
+  const courseSheet = getCourseSheet();
+  const courseHeaders = [
     'রেজিস্ট্রেশন আইডি', 'তারিখ ও সময়', 'অভিভাবকের নাম', 'মোবাইল নম্বর',
     'শ্রেণি', 'নির্বাচিত ব্যাচ', 'পূর্ণ ঠিকানা', 'কোর্স ফি', 'স্ট্যাটাস'
   ];
-  const enrollSheet = ensureTab(ss, ENROLL_SHEET_NAME, enrollHeaders, ENROLL_STATUSES, 9);
-  enrollSheet.setColumnWidths(1, 9, 165);
-  enrollSheet.setColumnWidth(7, 260);
+  configureSheet(courseSheet, courseHeaders, ENROLL_STATUSES, 9);
 
+  const bookSheet = getBookOrderSheet();
   const bookHeaders = [
-    'অর্ডার আইডি', 'তারিখ ও সময়', 'ক্রেতার নাম', 'মোবাইল নম্বর',
-    'অর্ডারের ধরন', 'নির্বাচিত বইসমূহ', 'বই সংখ্যা', 'মোট মূল্য',
-    'পূর্ণ ঠিকানা', 'নোট', 'স্ট্যাটাস'
+    'অর্ডার আইডি', 'তারিখ ও সময়', 'বইয়ের ছবি ১', 'বইয়ের ছবি ২', 'বইয়ের ছবি ৩',
+    'ক্রেতার নাম', 'মোবাইল নম্বর', 'অর্ডারের ধরন', 'নির্বাচিত বইসমূহ',
+    'বই সংখ্যা', 'মোট মূল্য', 'পূর্ণ ঠিকানা', 'নোট', 'স্ট্যাটাস'
   ];
-  const bookSheet = ensureTab(ss, BOOK_SHEET_NAME, bookHeaders, BOOK_STATUSES, 11);
-  bookSheet.setColumnWidths(1, 11, 155);
-  bookSheet.setColumnWidth(6, 280);
-  bookSheet.setColumnWidth(9, 250);
+  configureSheet(bookSheet, bookHeaders, BOOK_STATUSES, 14);
+  bookSheet.setColumnWidths(3, 3, 86);
+  bookSheet.setColumnWidth(9, 260);
+  bookSheet.setColumnWidth(12, 240);
 }
 
-function ensureTab(ss, name, headers, statusOptions, statusColIndex) {
-  let sheet = ss.getSheetByName(name);
-  if (!sheet) {
-    sheet = ss.insertSheet(name);
-  }
+function configureSheet(sheet, headers, statusOptions, statusCol) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(headers);
     const headerRange = sheet.getRange(1, 1, 1, headers.length);
@@ -48,16 +67,14 @@ function ensureTab(ss, name, headers, statusOptions, statusColIndex) {
       .setFontWeight('bold')
       .setHorizontalAlignment('center')
       .setVerticalAlignment('middle');
-    sheet.setRowHeight(1, 34);
+    sheet.setRowHeight(1, 36);
     sheet.setFrozenRows(1);
   }
-
   const rule = SpreadsheetApp.newDataValidation()
     .requireValueInList(statusOptions, true)
     .setAllowInvalid(false)
     .build();
-  sheet.getRange(2, statusColIndex, 999, 1).setDataValidation(rule);
-  return sheet;
+  sheet.getRange(2, statusCol, 999, 1).setDataValidation(rule);
 }
 
 function formatBDTime(isoStr) {
@@ -65,23 +82,28 @@ function formatBDTime(isoStr) {
   return Utilities.formatDate(date, 'Asia/Dhaka', 'dd-MM-yyyy hh:mm a');
 }
 
+function toImageFormula(url) {
+  if (!url) return '';
+  const safe = String(url).replace(/"/g, '');
+  return `=IMAGE("${safe}", 1)`;
+}
+
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
     const data = JSON.parse(raw);
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
     const bdTime = formatBDTime(data.createdAt);
 
     if (data.type === 'book_order') {
-      const sheet = ensureTab(ss, BOOK_SHEET_NAME, [
-        'অর্ডার আইডি', 'তারিখ ও সময়', 'ক্রেতার নাম', 'মোবাইল নম্বর',
-        'অর্ডারের ধরন', 'নির্বাচিত বইসমূহ', 'বই সংখ্যা', 'মোট মূল্য',
-        'পূর্ণ ঠিকানা', 'নোট', 'স্ট্যাটাস'
-      ], BOOK_STATUSES, 11);
+      const sheet = getBookOrderSheet();
+      const imgs = Array.isArray(data.bookImages) ? data.bookImages : (data.primaryImageUrl ? [data.primaryImageUrl] : []);
 
       sheet.appendRow([
         data.id || '',
         bdTime,
+        toImageFormula(imgs[0]),
+        toImageFormula(imgs[1]),
+        toImageFormula(imgs[2]),
         data.customerName || '',
         "'" + (data.phone || ''),
         data.orderType || '',
@@ -90,12 +112,17 @@ function doPost(e) {
         data.totalPrice || '',
         data.address || '',
         data.note || '-',
-        data.status || 'নতুন অর্ডার'
+        data.status || 'নতুন অর্ডার',
       ]);
+
+      const newRow = sheet.getLastRow();
+      sheet.setRowHeight(newRow, 96);
+      sheet.getRange(newRow, 1, 1, 14).setVerticalAlignment('middle');
 
       sendNotificationEmail({
         subject: `📚 নতুন বই অর্ডার: ${data.customerName || ''} (${data.totalPrice || ''}) — ${data.id || ''}`,
         heading: 'নতুন হস্তলিপি বই অর্ডার এসেছে!',
+        images: imgs,
         rows: [
           ['অর্ডার আইডি', data.id],
           ['সময়', bdTime],
@@ -103,20 +130,16 @@ function doPost(e) {
           ['মোবাইল নম্বর', data.phone],
           ['অর্ডারের ধরন', data.orderType],
           ['বইসমূহ', data.books],
-          ['মোট মূল্য', data.totalPrice + ' (ক্যাশ অন ডেলিভারি)'],
+          ['মোট মূল্য', `${data.totalPrice || ''} (ক্যাশ অন ডেলিভারি)`],
           ['ঠিকানা', data.address],
           ['নোট', data.note || '-'],
-          ['স্ট্যাটাস', data.status || 'নতুন অর্ডার']
+          ['স্ট্যাটাস', data.status || 'নতুন অর্ডার'],
         ],
         phone: data.phone,
-        sheetUrl: ss.getUrl()
+        sheetUrl: sheet.getParent().getUrl(),
       });
     } else {
-      const sheet = ensureTab(ss, ENROLL_SHEET_NAME, [
-        'রেজিস্ট্রেশন আইডি', 'তারিখ ও সময়', 'অভিভাবকের নাম', 'মোবাইল নম্বর',
-        'শ্রেণি', 'নির্বাচিত ব্যাচ', 'পূর্ণ ঠিকানা', 'কোর্স ফি', 'স্ট্যাটাস'
-      ], ENROLL_STATUSES, 9);
-
+      const sheet = getCourseSheet();
       sheet.appendRow([
         data.id || '',
         bdTime,
@@ -126,12 +149,13 @@ function doPost(e) {
         data.batch || '',
         data.address || '',
         data.fee || '১,৫৫০ টাকা (ক্যাশ অন ডেলিভারি)',
-        data.status || 'নতুন'
+        data.status || 'নতুন',
       ]);
 
       sendNotificationEmail({
         subject: `🎓 নতুন কোর্স ভর্তি আবেদন: ${data.guardianName || ''} — ${data.id || ''}`,
         heading: 'নতুন অনলাইন কোর্স ভর্তি আবেদন এসেছে!',
+        images: [],
         rows: [
           ['রেজিস্ট্রেশন আইডি', data.id],
           ['সময়', bdTime],
@@ -141,10 +165,10 @@ function doPost(e) {
           ['ব্যাচ', data.batch],
           ['ঠিকানা', data.address],
           ['কোর্স ফি', data.fee || '১,৫৫০ টাকা (ক্যাশ অন ডেলিভারি)'],
-          ['স্ট্যাটাস', data.status || 'নতুন']
+          ['স্ট্যাটাস', data.status || 'নতুন'],
         ],
         phone: data.phone,
-        sheetUrl: ss.getUrl()
+        sheetUrl: sheet.getParent().getUrl(),
       });
     }
 
@@ -163,14 +187,21 @@ function sendNotificationEmail(opts) {
     return `<tr><td style="padding:8px 12px;border:1px solid #d6e4db;background:#edf5ef;font-weight:bold;color:#0b3d24;">${r[0]}</td><td style="padding:8px 12px;border:1px solid #d6e4db;color:#14211b;">${r[1] || ''}</td></tr>`;
   }).join('');
 
+  const imgsHtml = (opts.images && opts.images.length)
+    ? `<div style="margin:0 0 14px;text-align:center;">${opts.images.map(function (u) {
+        return `<img src="${u}" alt="বই" width="90" style="border-radius:8px;border:1px solid #d6e4db;margin:4px;vertical-align:top;" />`;
+      }).join('')}</div>`
+    : '';
+
   const waPhone = '88' + String(opts.phone || '').replace(/^88/, '');
   const htmlBody = `
-    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #d6e4db;border-radius:12px;overflow:hidden;">
+    <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;border:1px solid #d6e4db;border-radius:12px;overflow:hidden;">
       <div style="background:#0b3d24;color:#ffffff;padding:18px 20px;">
         <h2 style="margin:0;font-size:18px;">${opts.heading}</h2>
         <p style="margin:4px 0 0;font-size:13px;color:#fcd34d;">আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি</p>
       </div>
       <div style="padding:18px 20px;">
+        ${imgsHtml}
         <table style="width:100%;border-collapse:collapse;font-size:14px;">${rowsHtml}</table>
         <div style="margin-top:18px;text-align:center;">
           <a href="tel:${opts.phone || ''}" style="display:inline-block;padding:10px 18px;background:#0b3d24;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;margin:4px;">📞 কল করুন</a>
@@ -184,6 +215,6 @@ function sendNotificationEmail(opts) {
   MailApp.sendEmail({
     to: ADMIN_GMAIL,
     subject: opts.subject,
-    htmlBody: htmlBody
+    htmlBody: htmlBody,
   });
 }
