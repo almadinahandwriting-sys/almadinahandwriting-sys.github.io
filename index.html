@@ -135,7 +135,7 @@
   <!-- Preload local UN Bangla WOFF2 fonts for zero-delay authentic Bengali rendering -->
   <link rel="preload" href="/fonts/un-bangla/un-bangla-bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/un-bangla/un-bangla-regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=5" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
 </head>
 <body>
   <main id="top">
@@ -158,6 +158,7 @@
           <nav class="brand-bar-nav" aria-label="মূল নেভিগেশন">
             <a href="#video">ভিডিও দেখুন</a>
             <a href="#curriculum">২৫ দিনের রুটিন</a>
+            <a href="#books">বই অর্ডার</a>
             <a href="#pricing">কোর্স ফি</a>
             <a href="#faq">প্রশ্নোত্তর</a>
           </nav>
@@ -578,59 +579,176 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 7: TWO EXCLUSIVE PRACTICE WORKBOOKS
+         SECTION 7: 5 OFFICIAL HANDWRITING BOOKS — PRODUCT SHOP (#books)
          ==================================================================== -->
-    <section class="section">
+    <section class="section books-sec" id="books">
       <div class="container">
         <div class="text-center reveal">
-          <div class="pill-green">আপনার বাচ্চার জন্য আরো থাকছে</div>
-          <h2 class="sec-h2" style="margin-top: 10px;"><span class="text-green">দুটি এক্সক্লুসিভ প্র্যাকটিস ওয়ার্কবুক</span> একদম ফ্রি!</h2>
-          <p class="sec-sub">ক্লাসের সাথে মিলিয়ে ধাপে ধাপে সাজানো জলছাপ (Watermark) দেওয়া অনুশীলনের বই, খাতা ও কলম হোম ডেলিভারিতে আপনার বাসায় পৌঁছে যাবে।</p>
+          <div class="pill-green">আল মদিনা একাডেমির অফিশিয়াল হস্তলিপি বই শপ</div>
+          <h2 class="sec-h2" style="margin-top: 10px;">আমাদের <span class="text-green">৫টি বিশেষ হস্তলিপি বই</span> আলাদা বা প্যাকেজে অর্ডার করুন</h2>
+          <p class="sec-sub">লেখক ও প্রশিক্ষক <strong>মাওলানা ইব্রাহীম বিন দেলোয়ার</strong> রচিত বাংলা, ইংরেজি, আরবি (নাস্খ ও রুক'আ) এবং উর্দু হাতের লেখা সুন্দর করার ৫টি অনুশীলন বই। প্রতিটি আলাদা <strong>১০০ টাকা</strong>, আর ৫টি একসাথে নিলে <strong>মাত্র ৪০০ টাকা!</strong></p>
         </div>
 
-        <div class="workbooks-grid">
-          <article class="wb-card reveal">
-            <div class="wb-cover">
-              <img src="/assets/img/workbook_bangla.webp" alt="বাংলা প্র্যাকটিস বুক — আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি" loading="lazy" width="700" height="933" decoding="async" />
+        <!-- Combo Package Highlight Banner -->
+        <div class="books-combo-banner reveal">
+          <div class="combo-copy">
+            <span class="combo-badge">সেরা অফার • ১০০ টাকা সাশ্রয়!</span>
+            <h3 class="combo-title">সম্পূর্ণ ৫টি বইয়ের কম্বো প্যাকেজ</h3>
+            <p class="combo-desc">বাংলা + ইংরেজী + খত্বে নাস্খ + খত্বে রুক'আ + খত্বে উর্দূ — সবগুলো বই একসাথে নিলে ৫০০ টাকার বদলে মাত্র ৪০০ টাকা (ক্যাশ অন ডেলিভারি)।</p>
+          </div>
+          <div class="combo-cta-col">
+            <div class="combo-price-box">
+              <span class="combo-old-price">৫০০৳</span>
+              <span class="combo-new-price">৪০০৳</span>
             </div>
-            <h3 class="wb-title">ওয়ার্কবুক ১: বাংলা প্র্যাকটিস বুক</h3>
-            <p class="wb-sub">প্রতিটি স্বরবর্ণ, ব্যঞ্জনবর্ণ ও যুক্তবর্ণের সঠিক আকার, মাত্রা ও টান শেখার বিশেষ জলছাপ বই।</p>
-            <button type="button" class="wb-open-btn" aria-expanded="false" aria-controls="wb1Details">
-              ওয়ার্কবুক ১ — ভেতরে কী থাকছে দেখুন
+            <button type="button" class="btn-primary combo-order-btn" id="selectAllBooksBtn">
+              সব ৫টি বই অর্ডার করুন (৪০০৳)
             </button>
-            <div class="wb-details-panel" id="wb1Details" hidden>
-              <strong>এই বইয়ের বিশেষত্ব:</strong>
-              <ul>
-                <li>ধাপে ধাপে সাজানো বাংলা বর্ণমালার জলছাপ অনুশীলন পাতা</li>
-                <li>১টি মূল সূত্রে ৭টি করে বর্ণ আয়ত্ত করার সহজ ছক</li>
-                <li>যুক্তবর্ণ, কার-চিহ্ন ও পূর্ণ বাক্য সুন্দর করার প্র্যাকটিস শিট</li>
-              </ul>
+          </div>
+        </div>
+
+        <!-- 5 Real Book Product Cards -->
+        <div class="books-grid" id="booksGrid">
+          <article class="book-card selected reveal" data-book-id="bangla" data-book-name="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল" data-book-price="100">
+            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_bangla.webp" data-caption="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+              <img src="/assets/books/book_bangla_thumb.webp" alt="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল বই" loading="lazy" width="400" height="518" decoding="async" />
+              <span class="book-price-tag">১০০ টাকা</span>
+            </button>
+            <div class="book-body">
+              <h3 class="book-title">বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল</h3>
+              <p class="book-sub">বাংলা স্বরবর্ণ, ব্যঞ্জনবর্ণ, মাত্রা ও যুক্তবর্ণ সুন্দর করার ধাপে ধাপে অনুশীলন বই।</p>
+              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
             </div>
           </article>
 
-          <article class="wb-card reveal">
-            <div class="wb-cover">
-              <img src="/assets/img/workbook_english.webp" alt="ইংলিশ প্র্যাকটিস বুক — Al Madina Handwriting Academy" loading="lazy" width="700" height="933" decoding="async" />
-            </div>
-            <h3 class="wb-title">ওয়ার্কবুক ২: ইংলিশ প্র্যাকটিস বুক</h3>
-            <p class="wb-sub">Capital ও Small লেটার থেকে দ্রুত ও সুন্দর ইংরেজি প্যারাগ্রাফ লেখার সম্পূর্ণ গাইডবুক।</p>
-            <button type="button" class="wb-open-btn" aria-expanded="false" aria-controls="wb2Details">
-              ওয়ার্কবুক ২ — ভেতরে কী থাকছে দেখুন
+          <article class="book-card selected reveal" data-book-id="english" data-book-name="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল" data-book-price="100">
+            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_english.webp" data-caption="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+              <img src="/assets/books/book_english_thumb.webp" alt="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল বই" loading="lazy" width="400" height="518" decoding="async" />
+              <span class="book-price-tag">১০০ টাকা</span>
             </button>
-            <div class="wb-details-panel" id="wb2Details" hidden>
-              <strong>এই বইয়ের বিশেষত্ব:</strong>
-              <ul>
-                <li>৪-লাইন গ্রিডে প্রতিটি ইংরেজি অক্ষরের সঠিক উচ্চতা ও অ্যাঙ্গেল</li>
-                <li>শব্দের সমান দূরত্ব ও ছন্দময় ফ্লো তৈরির অনুশীলন</li>
-                <li>পরীক্ষার খাতায় ইংরেজি কম্পোজিশন সুন্দর করে সাজানোর মডেল পাতা</li>
-              </ul>
+            <div class="book-body">
+              <h3 class="book-title">ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল</h3>
+              <p class="book-sub">Capital ও Small লেটার থেকে দ্রুত ও ছন্দময় ইংরেজি হাতের লেখা শেখার গাইডবুক।</p>
+              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
             </div>
           </article>
+
+          <article class="book-card selected reveal" data-book-id="naskh" data-book-name="খত্বে নাস্খ (خط النسخ) সুন্দর করার কলা-কৌশল" data-book-price="100">
+            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_naskh.webp" data-caption="খত্বে নাস্খ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+              <img src="/assets/books/book_naskh_thumb.webp" alt="খত্বে নাস্খ আরবি হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
+              <span class="book-price-tag">১০০ টাকা</span>
+            </button>
+            <div class="book-body">
+              <h3 class="book-title">খত্বে নাস্খ (خط النسخ) সুন্দর করার কলা-কৌশল</h3>
+              <p class="book-sub">কুরআন ও আরবি নাস্খ লিপির প্রতিটি হরফের সঠিক মাপ ও সুন্দর টান শেখার বই।</p>
+              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+            </div>
+          </article>
+
+          <article class="book-card selected reveal" data-book-id="ruqa" data-book-name="খত্বে রুক'আ (خط الرقعة) সুন্দর করার কলা-কৌশল" data-book-price="100">
+            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_ruqa.webp" data-caption="খত্বে রুক'আ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+              <img src="/assets/books/book_ruqa_thumb.webp" alt="খত্বে রুক'আ আরবি হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
+              <span class="book-price-tag">১০০ টাকা</span>
+            </button>
+            <div class="book-body">
+              <h3 class="book-title">খত্বে রুক'আ (خط الرقعة) সুন্দর করার কলা-কৌশল</h3>
+              <p class="book-sub">দ্রুত, পরিচ্ছন্ন ও নান্দনিক আরবি রুক'আ হস্তলিপি আয়ত্ত করার সহজ অনুশীলন বই।</p>
+              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+            </div>
+          </article>
+
+          <article class="book-card selected reveal" data-book-id="urdu" data-book-name="খত্বে উর্দূ (خط اردو) সুন্দর করার কলা-কৌশল" data-book-price="100">
+            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_urdu.webp" data-caption="খত্বে উর্দূ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+              <img src="/assets/books/book_urdu_thumb.webp" alt="খত্বে উর্দূ হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
+              <span class="book-price-tag">১০০ টাকা</span>
+            </button>
+            <div class="book-body">
+              <h3 class="book-title">খত্বে উর্দূ (خط اردو) সুন্দর করার কলা-কৌশল</h3>
+              <p class="book-sub">উর্দু বর্ণমালা ও সুন্দর হস্তলিপি সহজে শেখার জন্য বিশেষভাবে সাজানো বই।</p>
+              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Book Order Form Card -->
+        <div class="book-order-card reveal" id="bookOrderBox">
+          <div class="book-order-head">
+            <div>
+              <h3 class="book-order-title">বই অর্ডার ফরম (ক্যাশ অন ডেলিভারি)</h3>
+              <p class="book-order-sub">উপর থেকে আপনার পছন্দের বই বেছে নিন (প্রতিটি ১০০৳, আর সব ৫টি একসাথে ৪০০৳)। অর্ডার কনফার্মের পর কুরিয়ারে বাসায় পাঠানো হবে।</p>
+            </div>
+            <div class="book-quick-actions">
+              <button type="button" class="book-chip-btn" id="bookPickAllBtn">সব ৫টি (৪০০৳)</button>
+              <button type="button" class="book-chip-btn ghost" id="bookClearAllBtn">আলাদা বেছে নিন</button>
+            </div>
+          </div>
+
+          <div class="book-summary-bar" id="bookOrderSummaryBar" aria-live="polite">
+            <div class="book-summary-left">
+              <strong id="bookSelectedLabel">নির্বাচিত: ৫টি বইয়ের ফুল প্যাকেজ (১০০৳ সাশ্রয়!)</strong>
+              <div class="book-selected-chips" id="bookSelectedChips"></div>
+            </div>
+            <div class="book-summary-total">
+              <span class="book-total-lbl">মোট মূল্য</span>
+              <strong class="book-total-num" id="bookTotalPrice">৪০০ টাকা</strong>
+            </div>
+          </div>
+
+          <form id="bookOrderForm" class="book-order-form" novalidate>
+            <div class="book-form-grid">
+              <div class="form-group">
+                <label for="bookCustomerName" class="form-label">আপনার নাম <span class="req">*</span></label>
+                <input type="text" id="bookCustomerName" name="customerName" class="form-input" placeholder="পূর্ণ নাম লিখুন" required autocomplete="name" />
+                <div class="field-error" id="err-bookCustomerName" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="bookPhone" class="form-label">মোবাইল নম্বর <span class="req">*</span></label>
+                <input type="tel" id="bookPhone" name="phone" class="form-input" placeholder="০১XXXXXXXXX" required autocomplete="tel" />
+                <div class="field-error" id="err-bookPhone" role="alert"></div>
+              </div>
+
+              <div class="form-group book-col-full">
+                <label for="bookAddress" class="form-label">পূর্ণ ডেলিভারি ঠিকানা <span class="req">*</span></label>
+                <input type="text" id="bookAddress" name="address" class="form-input" placeholder="বাসা/গ্রাম, রোড, থানা, জেলা লিখুন" required autocomplete="street-address" />
+                <div class="field-error" id="err-bookAddress" role="alert"></div>
+              </div>
+
+              <div class="form-group book-col-full">
+                <label for="bookNote" class="form-label">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+                <input type="text" id="bookNote" name="note" class="form-input" placeholder="যেমন: ২ সেট লাগবে বা নির্দিষ্ট সময় কল করবেন" />
+                <div class="field-error" id="err-bookItems" role="alert"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary book-submit-btn" id="bookOrderSubmitBtn">
+              বই অর্ডার কনফার্ম করুন (৪০০ টাকা)
+            </button>
+          </form>
+
+          <div class="enroll-success" id="bookOrderSuccess" hidden>
+            <div class="success-badge">অর্ডার গৃহীত হয়েছে ✓</div>
+            <h4 style="margin: 8px 0 4px; color: var(--g850); font-size: 1.2rem;">জাযাকাল্লাহু খাইরান! আপনার বই অর্ডার সফলভাবে জমা হয়েছে।</h4>
+            <p class="text-muted" style="margin: 0 0 12px; font-size: 0.92rem;">আমাদের টিম শীঘ্রই কল করে অর্ডারটি কনফার্ম করে কুরিয়ারে পাঠিয়ে দেবে।</p>
+            <div class="receipt-id" id="bookReceiptId"></div>
+            <div class="receipt-summary" id="bookReceiptSummary"></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px;">
+              <a href="#" id="bookReceiptWaBtn" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">
+                WhatsApp-এ দ্রুত কনফার্ম করুন
+              </a>
+              <button type="button" class="book-chip-btn ghost" id="resetBookOrderBtn">আরেকটি অর্ডার করুন</button>
+            </div>
+          </div>
         </div>
 
         <div class="wb-delivery-note reveal">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--g700)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          <span><span class="text-green">একাডেমির বই, অনুশীলন খাতা ও কলম হোম ডেলিভারির মাধ্যমে</span> পাঠানো হবে। শুধু হাত ঘুরিয়ে প্র্যাকটিস করলেই লেখার সঠিক শেপ অটোমেটিক চলে আসবে!</span>
+          <span><span class="text-green">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা!</span> অর্ডার করার পর আমাদের টিম কল করে কনফার্ম করবে এবং বই হাতে পেয়ে মূল্য পরিশোধ করতে পারবেন।</span>
         </div>
       </div>
     </section>
@@ -797,7 +915,7 @@
               <h3 class="vs-title">দুটি এক্সক্লুসিভ প্র্যাকটিস ওয়ার্কবুক, অনুশীলন খাতা ও কলম</h3>
               <p class="vs-desc">বাংলা ও ইংরেজি ধাপে ধাপে চর্চার জন্য জলছাপ দেওয়া ২টি ওয়ার্কবুক একদম ফ্রি—যা আর কোথাও পাবেন না।</p>
             </div>
-            <div class="vs-img"><img src="/assets/img/workbook_bangla.webp" alt="এক্সক্লুসিভ প্র্যাকটিস ওয়ার্কবুক" loading="lazy" width="700" height="933" decoding="async" /></div>
+            <div class="vs-img"><img src="/assets/books/book_bangla_thumb.webp" alt="আল মদিনা হস্তলিপি প্র্যাকটিস বই" loading="lazy" width="400" height="518" decoding="async" /></div>
           </article>
 
           <article class="vs-card reveal">
@@ -1256,6 +1374,7 @@
           <ul class="footer-links">
             <li><a href="#video">ভিডিও দেখুন</a></li>
             <li><a href="#curriculum">২৫ দিনের রুটিন</a></li>
+            <li><a href="#books">হস্তলিপি বই অর্ডার</a></li>
             <li><a href="#pricing">কোর্স ফি</a></li>
             <li><a href="#enroll">ভর্তি হোন</a></li>
             <li><a href="#faq">প্রশ্নোত্তর</a></li>
@@ -1340,6 +1459,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=5" defer></script>
+  <script src="/app.js?v=6" defer></script>
 </body>
 </html>

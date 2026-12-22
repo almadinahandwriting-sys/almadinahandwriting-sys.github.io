@@ -624,6 +624,24 @@
     }
 
     const WHATSAPP_NUMBER = '8801799903131';
+    // Google Apps Script Web App URL (writes to Google Sheet + emails Gmail automatically)
+    const SHEET_WEBHOOK_URL = window.AL_MADINA_SHEET_WEBHOOK || '';
+
+    async function postToGoogleSheet(dataPayload) {
+      if (!SHEET_WEBHOOK_URL) return false;
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(dataPayload),
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
     const randBuf = new Uint32Array(1);
     let randNum;
     if (window.crypto && window.crypto.getRandomValues) {
@@ -634,6 +652,7 @@
     }
     const id = `AMH-2026-${randNum}`;
     const record = {
+      type: 'enrollment',
       id,
       guardianName,
       phone,
@@ -650,6 +669,8 @@
       saved.unshift(record);
       localStorage.setItem('amh_enrollments', JSON.stringify(saved.slice(0, 20)));
     } catch {}
+
+    await postToGoogleSheet(record);
 
     const waText =
       `আসসালামু আলাইকুম, আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমিতে ভর্তি কনফার্ম করতে চাই।\n` +
@@ -677,5 +698,264 @@
     enrollForm.hidden = false;
     successBox.hidden = true;
     document.getElementById('guardianName')?.focus();
+  });
+
+  /* ========================================================================
+     11. 5-Book Product Store (100 BDT each / 400 BDT All 5 Combo Package)
+         + Automatic Google Sheet & Gmail Order Sync
+     ======================================================================== */
+  const bookCards = Array.from(document.querySelectorAll('#booksGrid .book-card'));
+  const bookOrderForm = document.getElementById('bookOrderForm');
+  const bookOrderBox = document.getElementById('bookOrderBox');
+  const bookSelectedLabel = document.getElementById('bookSelectedLabel');
+  const bookSelectedChips = document.getElementById('bookSelectedChips');
+  const bookTotalPriceEl = document.getElementById('bookTotalPrice');
+  const bookOrderSubmitBtn = document.getElementById('bookOrderSubmitBtn');
+  const bookOrderSuccess = document.getElementById('bookOrderSuccess');
+  const bookReceiptId = document.getElementById('bookReceiptId');
+  const bookReceiptSummary = document.getElementById('bookReceiptSummary');
+  const bookReceiptWaBtn = document.getElementById('bookReceiptWaBtn');
+  const resetBookOrderBtn = document.getElementById('resetBookOrderBtn');
+
+  function enToBnDigits(num) {
+    const bn = '০১২৩৪৫৬৭৮৯';
+    return String(num).replace(/\d/g, (d) => bn[Number(d)]);
+  }
+
+  function getSelectedBooks() {
+    return bookCards
+      .filter((c) => c.classList.contains('selected'))
+      .map((c) => ({
+        id: c.dataset.bookId || '',
+        name: c.dataset.bookName || '',
+        price: Number(c.dataset.bookPrice) || 100,
+      }));
+  }
+
+  function calcBookPricing(selected) {
+    const count = selected.length;
+    if (count === 0) {
+      return { count: 0, total: 0, isPackage: false, label: 'কোনো বই নির্বাচন করা হয়নি — উপর থেকে অন্তত ১টি বই বেছে নিন' };
+    }
+    if (count === bookCards.length && bookCards.length === 5) {
+      return {
+        count,
+        total: 400,
+        isPackage: true,
+        label: 'নির্বাচিত: ৫টি বইয়ের ফুল প্যাকেজ (১০০৳ সাশ্রয়!)',
+      };
+    }
+    const total = count * 100;
+    return {
+      count,
+      total,
+      isPackage: false,
+      label: `নির্বাচিত: ${enToBnDigits(count)}টি বই (প্রতিটি ১০০৳)`,
+    };
+  }
+
+  function updateBookStoreUI() {
+    if (!bookCards.length) return;
+    bookCards.forEach((card) => {
+      const isSelected = card.classList.contains('selected');
+      const btn = card.querySelector('.book-select-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.textContent = isSelected ? '✓ নির্বাচিত (১০০৳)' : '+ অর্ডারে যোগ করুন (১০০৳)';
+      }
+    });
+
+    const selected = getSelectedBooks();
+    const pricing = calcBookPricing(selected);
+    if (bookSelectedLabel) bookSelectedLabel.textContent = pricing.label;
+    if (bookTotalPriceEl) bookTotalPriceEl.textContent = `${enToBnDigits(pricing.total)} টাকা`;
+    if (bookOrderSubmitBtn) {
+      bookOrderSubmitBtn.textContent =
+        pricing.count > 0
+          ? `বই অর্ডার কনফার্ম করুন (${enToBnDigits(pricing.total)} টাকা)`
+          : 'বই নির্বাচন করে অর্ডার কনফার্ম করুন';
+    }
+    if (bookSelectedChips) {
+      bookSelectedChips.innerHTML = '';
+      selected.forEach((b) => {
+        const span = document.createElement('span');
+        span.className = 'book-selected-chip';
+        span.textContent = b.name.replace(' সুন্দর করার কলা-কৌশল', '');
+        bookSelectedChips.appendChild(span);
+      });
+    }
+    if (pricing.count > 0) setFieldError('bookItems', '');
+  }
+
+  bookCards.forEach((card) => {
+    const btn = card.querySelector('.book-select-btn');
+    btn?.addEventListener('click', () => {
+      card.classList.toggle('selected');
+      updateBookStoreUI();
+    });
+  });
+
+  document.getElementById('selectAllBooksBtn')?.addEventListener('click', () => {
+    bookCards.forEach((c) => c.classList.add('selected'));
+    updateBookStoreUI();
+    bookOrderBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('bookPickAllBtn')?.addEventListener('click', () => {
+    bookCards.forEach((c) => c.classList.add('selected'));
+    updateBookStoreUI();
+  });
+
+  document.getElementById('bookClearAllBtn')?.addEventListener('click', () => {
+    bookCards.forEach((c) => c.classList.remove('selected'));
+    updateBookStoreUI();
+    document.getElementById('booksGrid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  ['bookCustomerName', 'bookPhone', 'bookAddress'].forEach((field) => {
+    document.getElementById(field)?.addEventListener('input', () => setFieldError(field, ''));
+  });
+
+  updateBookStoreUI();
+
+  bookOrderForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const selected = getSelectedBooks();
+    const pricing = calcBookPricing(selected);
+    const customerName = (document.getElementById('bookCustomerName')?.value || '').trim();
+    const rawPhone = (document.getElementById('bookPhone')?.value || '').trim();
+    const phone = normalizeBDPhone(rawPhone);
+    const address = (document.getElementById('bookAddress')?.value || '').trim();
+    const note = (document.getElementById('bookNote')?.value || '').trim();
+
+    let hasError = false;
+    if (pricing.count === 0) {
+      setFieldError('bookItems', 'অনুগ্রহ করে উপর থেকে অন্তত ১টি বই নির্বাচন করুন');
+      hasError = true;
+    } else setFieldError('bookItems', '');
+
+    if (customerName.length < 2) {
+      setFieldError('bookCustomerName', 'আপনার নাম লিখুন');
+      hasError = true;
+    } else setFieldError('bookCustomerName', '');
+
+    if (!/^01[3-9]\d{8}$/.test(phone)) {
+      setFieldError('bookPhone', 'সঠিক মোবাইল নম্বর দিন (০১XXXXXXXXX)');
+      hasError = true;
+    } else setFieldError('bookPhone', '');
+
+    if (address.length < 5) {
+      setFieldError('bookAddress', 'পূর্ণ ডেলিভারি ঠিকানা লিখুন');
+      hasError = true;
+    } else setFieldError('bookAddress', '');
+
+    if (hasError) {
+      const firstInvalid = bookOrderForm.querySelector('[aria-invalid="true"]');
+      firstInvalid?.focus();
+      return;
+    }
+
+    if (bookOrderSubmitBtn) {
+      bookOrderSubmitBtn.disabled = true;
+      bookOrderSubmitBtn.textContent = 'অর্ডার জমা হচ্ছে...';
+    }
+
+    const randBuf = new Uint32Array(1);
+    const randNum =
+      window.crypto && window.crypto.getRandomValues
+        ? (window.crypto.getRandomValues(randBuf), 1000 + (randBuf[0] % 9000))
+        : Math.floor(1000 + Math.random() * 9000);
+    const orderId = `AMB-2026-${randNum}`;
+    const orderTypeLabel = pricing.isPackage
+      ? 'সম্পূর্ণ ৫টি বইয়ের প্যাকেজ (৪০০ টাকা)'
+      : `আলাদা বই (${enToBnDigits(pricing.count)}টি × ১০০ টাকা)`;
+    const booksListText = selected.map((b) => b.name).join(', ');
+
+    const orderRecord = {
+      type: 'book_order',
+      id: orderId,
+      customerName,
+      phone,
+      address,
+      orderType: orderTypeLabel,
+      books: booksListText,
+      quantity: pricing.count,
+      totalPrice: `${enToBnDigits(pricing.total)} টাকা`,
+      totalNumeric: pricing.total,
+      note: note || '-',
+      status: 'নতুন অর্ডার',
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('amh_book_orders') || '[]');
+      saved.unshift(orderRecord);
+      localStorage.setItem('amh_book_orders', JSON.stringify(saved.slice(0, 20)));
+    } catch {}
+
+    const webhookUrl = window.AL_MADINA_SHEET_WEBHOOK || '';
+    if (webhookUrl) {
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(orderRecord),
+        });
+      } catch {}
+    }
+
+    const waText =
+      `আসসালামু আলাইকুম, আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি থেকে হস্তলিপি বই অর্ডার করতে চাই।\n` +
+      `অর্ডার আইডি: ${orderId}\n` +
+      `নাম: ${customerName}\n` +
+      `মোবাইল: ${phone}\n` +
+      `অর্ডারের ধরন: ${orderTypeLabel}\n` +
+      `বইসমূহ: ${booksListText}\n` +
+      `মোট মূল্য: ${enToBnDigits(pricing.total)} টাকা (ক্যাশ অন ডেলিভারি)\n` +
+      `ঠিকানা: ${address}` +
+      (note ? `\nনোট: ${note}` : '');
+    const waUrl = `https://wa.me/8801799903131?text=${encodeURIComponent(waText)}`;
+
+    try {
+      bookOrderForm.hidden = true;
+      if (bookOrderSuccess) bookOrderSuccess.hidden = false;
+      if (bookReceiptId) bookReceiptId.textContent = `অর্ডার আইডি: ${orderId}`;
+      if (bookReceiptSummary) {
+        bookReceiptSummary.innerHTML = '';
+        [
+          ['নাম', customerName],
+          ['মোবাইল নম্বর', phone],
+          ['অর্ডার', orderTypeLabel],
+          ['বইসমূহ', booksListText],
+          ['মোট মূল্য', `${enToBnDigits(pricing.total)} টাকা (ক্যাশ অন ডেলিভারি)`],
+          ['ঠিকানা', address],
+        ].forEach(([k, v]) => {
+          const div = document.createElement('div');
+          const strong = document.createElement('strong');
+          strong.textContent = `${k}: `;
+          div.appendChild(strong);
+          div.appendChild(document.createTextNode(v));
+          bookReceiptSummary.appendChild(div);
+        });
+      }
+      if (bookReceiptWaBtn) bookReceiptWaBtn.href = waUrl;
+      bookOrderSuccess?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } finally {
+      if (bookOrderSubmitBtn) {
+        bookOrderSubmitBtn.disabled = false;
+        updateBookStoreUI();
+      }
+    }
+  });
+
+  resetBookOrderBtn?.addEventListener('click', () => {
+    if (!bookOrderForm || !bookOrderSuccess) return;
+    bookOrderForm.reset();
+    bookOrderForm.hidden = false;
+    bookOrderSuccess.hidden = true;
+    updateBookStoreUI();
+    document.getElementById('bookCustomerName')?.focus();
   });
 })();
