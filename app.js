@@ -65,7 +65,25 @@
   updateStickyBar();
 
   /* ========================================================================
-     3. Lazy-Loaded Main Facebook Video Player + Switchable Video Tabs
+     2B. Auto-Pause Off-Screen Marquees (Saves mobile GPU & smooths scroll)
+     ======================================================================== */
+  if ('IntersectionObserver' in window) {
+    const mqIo = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const track = entry.target.querySelector('.marquee-track');
+          if (track) track.classList.toggle('is-paused', !entry.isIntersecting);
+        }
+      },
+      { rootMargin: '120px 0px 120px 0px' }
+    );
+    document.querySelectorAll('.marquee-wrap').forEach((wrap) => mqIo.observe(wrap));
+  }
+
+  /* ========================================================================
+     3. Instant 1-Tap Video Player + Seamless Tab Switching
+        Pre-mounts the real Facebook player as you scroll near #video so
+        there is NO double play button (1 tap plays immediately!).
      ======================================================================== */
   const mainVideoStage = document.getElementById('mainVideoStage');
   const mainVideoQuote = document.getElementById('mainVideoQuote');
@@ -74,53 +92,62 @@
 
   let activeVideo = {
     embed: videoTabs[0]?.dataset.videoEmbed || '',
-    poster: videoTabs[0]?.dataset.videoPoster || '/assets/fb/reel_main.webp',
+    poster: videoTabs[0]?.dataset.videoPoster || '/assets/fb/reel_main_thumb.webp',
     url: videoTabs[0]?.dataset.videoUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/',
     quote: videoTabs[0]?.dataset.videoQuote || '',
   };
+  let videoMounted = false;
 
-  function renderPosterState() {
-    if (!mainVideoStage) return;
-    mainVideoStage.innerHTML = '';
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'video-poster-btn';
-    btn.id = 'mainVideoPlayBtn';
-    btn.setAttribute('aria-label', 'ভিডিও চালু করুন');
-
-    const img = document.createElement('img');
-    img.src = activeVideo.poster;
-    img.alt = 'আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি ভিডিও';
-
-    const overlay = document.createElement('span');
-    overlay.className = 'video-play-overlay';
-    overlay.innerHTML =
-      '<span class="play-circle-red" aria-hidden="true">' +
-      '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>' +
-      '</span><span class="video-play-label">ভিডিও প্লে করুন</span>';
-
-    btn.appendChild(img);
-    btn.appendChild(overlay);
-    btn.addEventListener('click', loadMainVideoIframe);
-    mainVideoStage.appendChild(btn);
+  function buildEmbedUrl(baseEmbed, autoplay) {
+    if (!baseEmbed) return '';
+    const cleaned = baseEmbed.replace(/&autoplay=(true|false|1|0)/gi, '');
+    return autoplay ? `${cleaned}&autoplay=true` : cleaned;
   }
 
-  function loadMainVideoIframe() {
+  function mountMainVideoIframe(autoplay = false) {
     if (!mainVideoStage || !activeVideo.embed) return;
+    videoMounted = true;
     mainVideoStage.innerHTML = '';
+
+    const loader = document.createElement('div');
+    loader.className = 'video-loading-shimmer';
+    loader.setAttribute('aria-hidden', 'true');
+    loader.innerHTML = '<span class="video-spinner"></span><span>ভিডিও প্লেয়ার তৈরি হচ্ছে...</span>';
+    mainVideoStage.appendChild(loader);
+
     const iframe = document.createElement('iframe');
-    iframe.className = 'video-iframe';
-    iframe.src = activeVideo.embed;
+    iframe.className = 'video-iframe is-loading';
+    iframe.src = buildEmbedUrl(activeVideo.embed, autoplay);
     iframe.title = 'আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি ভিডিও';
-    iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+    iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen; web-share';
     iframe.allowFullscreen = true;
-    iframe.loading = 'lazy';
+    iframe.addEventListener('load', () => {
+      iframe.classList.remove('is-loading');
+      loader.remove();
+    });
     mainVideoStage.appendChild(iframe);
   }
 
   const initialPlayBtn = document.getElementById('mainVideoPlayBtn');
   if (initialPlayBtn) {
-    initialPlayBtn.addEventListener('click', loadMainVideoIframe);
+    initialPlayBtn.addEventListener('click', () => mountMainVideoIframe(true));
+  }
+
+  // Pre-mount the real Facebook player just before the user scrolls to #video
+  // so they only ever tap ONCE on the real player (never double-clicking!)
+  if (mainVideoStage && 'IntersectionObserver' in window) {
+    const vidIo = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !videoMounted) {
+          vidIo.disconnect();
+          mountMainVideoIframe(false);
+        }
+      },
+      { rootMargin: '420px 0px 420px 0px', threshold: 0.01 }
+    );
+    vidIo.observe(mainVideoStage);
+  } else if (mainVideoStage) {
+    mountMainVideoIframe(false);
   }
 
   videoTabs.forEach((tab) => {
@@ -133,13 +160,13 @@
       tab.setAttribute('aria-selected', 'true');
       activeVideo = {
         embed: tab.dataset.videoEmbed || '',
-        poster: tab.dataset.videoPoster || '/assets/fb/reel_main.webp',
+        poster: tab.dataset.videoPoster || '/assets/fb/reel_main_thumb.webp',
         url: tab.dataset.videoUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/',
         quote: tab.dataset.videoQuote || '',
       };
       if (mainVideoQuote) mainVideoQuote.textContent = activeVideo.quote;
       if (mainVideoFbLink) mainVideoFbLink.href = activeVideo.url;
-      renderPosterState();
+      mountMainVideoIframe(true);
     });
   });
 
@@ -350,12 +377,22 @@
       if (reelModalTitle) reelModalTitle.textContent = card.dataset.reelTitle || 'ভিডিও';
       if (reelDirectFb) reelDirectFb.href = card.dataset.reelUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/';
       reelFrameHost.innerHTML = '';
+
+      const loader = document.createElement('div');
+      loader.className = 'video-loading-shimmer reel-loader';
+      loader.innerHTML = '<span class="video-spinner"></span><span>ভিডিও লোড হচ্ছে...</span>';
+      reelFrameHost.appendChild(loader);
+
       const iframe = document.createElement('iframe');
-      iframe.className = 'modal-reel-frame';
+      iframe.className = 'modal-reel-frame is-loading';
       iframe.src = card.dataset.reelEmbed || '';
       iframe.title = card.dataset.reelTitle || 'ভিডিও';
-      iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+      iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen; web-share';
       iframe.allowFullscreen = true;
+      iframe.addEventListener('load', () => {
+        iframe.classList.remove('is-loading');
+        loader.remove();
+      });
       reelFrameHost.appendChild(iframe);
       reelModal.hidden = false;
       document.body.style.overflow = 'hidden';
