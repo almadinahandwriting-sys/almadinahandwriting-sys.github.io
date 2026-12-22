@@ -728,7 +728,7 @@
       .filter((c) => c.classList.contains('selected'))
       .map((c) => {
         const imgEl = c.querySelector('.book-cover-btn img');
-        const imgPath = imgEl?.getAttribute('src') || '/assets/books/book_bangla_thumb.webp';
+        const imgPath = (imgEl?.getAttribute('src') || '/assets/books/book_bangla_thumb.webp').replace('_thumb.webp', '_s.jpg');
         return {
           id: c.dataset.bookId || '',
           name: c.dataset.bookName || '',

@@ -8,9 +8,9 @@
 
 const ADMIN_GMAIL = 'almadinahandwriting@gmail.com';
 
-// Replace with your two separate Google Sheet IDs (auto-filled once Sheets are created)
-const COURSE_SHEET_ID = 'PUT_COURSE_SHEET_ID_HERE';
-const BOOK_ORDER_SHEET_ID = 'PUT_BOOK_ORDER_SHEET_ID_HERE';
+// Exact Google Sheet IDs created in almadinahandwriting@gmail.com Drive (Website/ folder)
+const COURSE_SHEET_ID = '1eh2OvwUGtmXm5m3__CjKozQe98Ghc0qW318fZBXx7bw';
+const BOOK_ORDER_SHEET_ID = '18AVaGrgiXZ2ytbQWWfAQiHmIhOikO62YdyTMlVMK7Z4';
 
 const ENROLL_STATUSES = ['নতুন', 'কল করা হয়েছে', 'কনফার্মড', 'বই পাঠানো হয়েছে', 'বাতিল'];
 const BOOK_STATUSES = [
