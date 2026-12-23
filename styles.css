@@ -3242,8 +3242,9 @@ textarea.form-input {
 
 /* Section 6: 25-Day Curriculum — 2x2 Grid on Tablet & PC (50% shorter!) */
 .tl-img {
-  aspect-ratio: 16 / 9;
-  max-height: 165px;
+  width: 100%;
+  aspect-ratio: auto;
+  height: 155px;
 }
 .proof-box {
   max-width: 540px;
@@ -3251,11 +3252,15 @@ textarea.form-input {
   padding: 14px 16px;
 }
 .proof-img-wrap {
-  aspect-ratio: 16 / 9;
-  max-height: 235px;
+  width: 100%;
+  aspect-ratio: auto;
+  height: 210px;
 }
 
 @media (min-width: 768px) {
+  .tl-img {
+    height: 168px;
+  }
   .timeline {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -3356,7 +3361,7 @@ textarea.form-input {
 }
 
 .book-select-btn {
-  margin-top: 4px;
+  margin-top: auto;
   padding: 7px 8px;
   font-size: 0.78rem;
 }
@@ -3371,7 +3376,7 @@ textarea.form-input {
 
 .book-combo-top {
   height: 152px;
-  padding: 10px 10px 6px;
+  padding: 10px 8px 8px;
   background: rgba(4, 21, 12, 0.34);
   display: flex;
   flex-direction: column;
@@ -3383,54 +3388,76 @@ textarea.form-input {
 @media (min-width: 768px) {
   .book-combo-top {
     height: 184px;
-    padding: 12px 12px 8px;
+    padding: 12px 12px 10px;
   }
 }
 
 .book-combo-top .combo-badge {
   margin-bottom: 4px;
-  font-size: 0.7rem;
-  padding: 3px 9px;
+  font-size: 0.68rem;
+  padding: 2px 8px;
 }
 
 .combo-mini-fan {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: 102px;
-}
-
-@media (min-width: 768px) {
-  .combo-mini-fan {
-    height: 126px;
-  }
+  height: 78px;
 }
 
 .combo-mini-fan img {
   height: 100%;
   width: auto;
-  border-radius: 5px;
+  border-radius: 4px;
   border: 1.5px solid #fff;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
-.combo-mini-fan img:nth-child(1) { transform: rotate(-8deg) translateX(14px); z-index: 1; }
-.combo-mini-fan img:nth-child(2) { transform: translateY(-4px); z-index: 3; }
-.combo-mini-fan img:nth-child(3) { transform: rotate(8deg) translateX(-14px); z-index: 2; }
+.combo-mini-fan img:nth-child(1) { transform: rotate(-6deg) translateX(18px); z-index: 1; }
+.combo-mini-fan img:nth-child(2) { transform: translateY(-3px); z-index: 3; }
+.combo-mini-fan img:nth-child(3) { transform: rotate(6deg) translateX(-18px); z-index: 2; }
+
+@media (min-width: 640px) {
+  .combo-mini-fan {
+    height: 94px;
+  }
+  .combo-mini-fan img:nth-child(1) { transform: rotate(-7deg) translateX(16px); }
+  .combo-mini-fan img:nth-child(3) { transform: rotate(7deg) translateX(-16px); }
+}
+
+@media (min-width: 1024px) {
+  .combo-mini-fan {
+    height: 118px;
+  }
+  .combo-mini-fan img:nth-child(1) { transform: rotate(-8deg) translateX(14px); }
+  .combo-mini-fan img:nth-child(3) { transform: rotate(8deg) translateX(-14px); }
+}
+
+.book-combo-card .book-body {
+  gap: 4px;
+}
+.book-combo-card .book-sub {
+  font-size: 0.72rem;
+  line-height: 1.32;
+}
 
 .combo-card-prices {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-top: 2px;
+  gap: 6px;
+  margin-top: 0;
+}
+.combo-card-prices .combo-old-price {
+  font-size: 0.82rem;
 }
 .combo-card-prices .combo-new-price {
-  font-size: 1.35rem;
+  font-size: 1.18rem;
+  line-height: 1.1;
 }
 .combo-card-btn {
   width: 100%;
-  padding: 8px 10px;
-  font-size: 0.8rem;
-  margin-top: 4px;
+  padding: 7px 8px;
+  font-size: 0.78rem;
+  margin-top: auto;
 }
 
 .book-order-card {
@@ -3438,15 +3465,17 @@ textarea.form-input {
   padding: clamp(14px, 2.4vw, 22px);
 }
 
-/* Section 8, 9, 10: Compact Grids & Balanced Photos */
+/* Section 8, 9, 10: Compact Grids & Full-Width Balanced Photos */
 .wa-step-img {
-  aspect-ratio: 16 / 9;
-  max-height: 158px;
+  width: 100%;
+  aspect-ratio: auto;
+  height: 155px;
 }
 
 .vs-img {
-  aspect-ratio: 16 / 9;
-  max-height: 150px;
+  width: 100%;
+  aspect-ratio: auto;
+  height: 155px;
   background: #F1F6F3;
 }
 .vs-img img[src*="book_bangla"] {
@@ -3455,6 +3484,9 @@ textarea.form-input {
 }
 
 @media (min-width: 768px) {
+  .vs-img {
+    height: 168px;
+  }
   .value-stack {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -3479,8 +3511,14 @@ textarea.form-input {
   padding: 10px;
 }
 .compare-img {
-  aspect-ratio: 4 / 3;
-  max-height: 185px;
+  width: 100%;
+  aspect-ratio: auto;
+  height: 126px;
+}
+@media (min-width: 640px) {
+  .compare-img {
+    height: 176px;
+  }
 }
 .compare-label {
   font-size: 0.82rem;
