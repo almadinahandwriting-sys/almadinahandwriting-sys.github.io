@@ -2978,6 +2978,529 @@ textarea.form-input {
   margin-inline: auto;
 }
 
+/* ==========================================================================
+   V8 RESPONSIVE LAYOUT OVERHAUL:
+   Compact above-the-fold Hero, distinct alternating section bands,
+   balanced photo cards across Mobile / Tablet / PC, and 6-card Book Shop
+   ========================================================================== */
+:root {
+  --max-w: 1160px;
+  --sec-y: 24px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pad-x: 24px;
+    --sec-y: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --pad-x: 32px;
+    --sec-y: 38px;
+  }
+}
+
+[id] {
+  scroll-margin-top: 98px;
+}
+
+/* Sticky Compact Header + Mobile Quick-Jump Strip */
+.brand-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  padding: 8px 0 0;
+  background: rgba(250, 251, 247, 0.97);
+  border-bottom: 1px solid rgba(11, 61, 36, 0.12);
+  box-shadow: 0 4px 14px -10px rgba(11, 61, 36, 0.18);
+}
+
+.brand-bar-inner {
+  padding-bottom: 8px;
+}
+
+.brand-logo-wrap {
+  width: 38px;
+  height: 38px;
+}
+
+.brand-bar-nav {
+  gap: 16px;
+}
+
+.mobile-quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 6px 14px 8px;
+  border-top: 1px solid rgba(11, 61, 36, 0.07);
+  background: #F4F8F5;
+}
+.mobile-quick-nav::-webkit-scrollbar { display: none; }
+
+.mobile-quick-nav a {
+  flex-shrink: 0;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  background: #FFFFFF;
+  border: 1px solid var(--border-mint-strong);
+  color: var(--g850);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mobile-quick-nav a:hover,
+.mobile-quick-nav a:active {
+  background: var(--g850);
+  border-color: var(--g850);
+  color: #fff;
+}
+
+@media (min-width: 960px) {
+  .mobile-quick-nav { display: none; }
+}
+
+/* Distinct Alternating Section Visual Bands (Zero blending between sections) */
+.sec-band-soft {
+  background: linear-gradient(180deg, #EAF3ED 0%, #F4F8F5 100%);
+  border-top: 1px solid #D8E7DD;
+}
+.sec-band-white {
+  background: #FFFFFF;
+  border-top: 1px solid #E2ECE5;
+}
+.sec-band-sage {
+  background: #EDF5EF;
+  border-top: 1px solid #D5E5DA;
+}
+.sec-band-ivory {
+  background: #FAF9F3;
+  border-top: 1px solid #ECE7D8;
+}
+.sec-band-cream {
+  background: #F6F2E8;
+  border-top: 1px solid #E7DFCC;
+}
+.sec-band-shop {
+  background: linear-gradient(180deg, #E8F3EB 0%, #F6FAF7 100%);
+  border-top: 2.5px solid var(--g700);
+}
+.sec-band-enroll {
+  background: linear-gradient(180deg, #E6F2EA 0%, #F3F8F5 100%);
+  border-top: 2.5px solid var(--g700);
+}
+
+/* Compact Hero — Zero Empty Void Above the Fold */
+.hero-sec {
+  padding: 12px 0 18px;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(20, 108, 63, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, #FAFBF7 0%, #EFF6F1 100%);
+}
+
+.hero-content {
+  padding-top: 4px;
+}
+
+.hero-h1 {
+  margin: 0 auto 4px;
+  font-size: clamp(1.95rem, 5.2vw, 3.1rem);
+}
+
+.hero-subheadline {
+  margin: 0 auto 8px;
+  max-width: 28ch;
+  font-size: clamp(1.18rem, 3vw, 1.85rem);
+  line-height: 1.28;
+}
+
+.hero-promise {
+  margin: 0 auto 14px;
+  max-width: 48ch;
+  font-size: clamp(0.88rem, 1.8vw, 1.04rem);
+  line-height: 1.52;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+}
+
+.hero-btn-main {
+  padding: 10px 20px;
+  font-size: 0.92rem;
+}
+
+.hero-btn-alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  background: #FFFFFF;
+  border: 1.5px solid var(--g700);
+  color: var(--g850);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+.hero-btn-alt:hover {
+  background: var(--surface-mint);
+  transform: translateY(-1px);
+}
+
+.hero-badge-row {
+  margin-top: 12px;
+}
+
+/* Balanced Compact Photo Cards Across All Sections */
+.hero-card {
+  width: 152px;
+  height: 140px;
+  border-radius: 14px;
+  border-width: 2px;
+}
+.hero-card-cap {
+  padding: 16px 7px 6px;
+  font-size: 0.72rem;
+}
+
+@media (min-width: 768px) {
+  .hero-card {
+    width: 178px;
+    height: 158px;
+  }
+}
+
+/* Video Card Compactness */
+.video-glass-card {
+  max-width: 800px;
+  padding: clamp(14px, 2.4vw, 24px);
+  border-radius: 22px;
+}
+.video-tabs {
+  margin: 10px auto 12px;
+}
+.video-stage {
+  max-height: 410px;
+}
+
+/* Balanced Reel Testimonial Cards (Not giant 294px tall skyscrapers) */
+.reel-card {
+  width: 168px;
+  aspect-ratio: 3 / 3.75;
+  border-radius: 16px;
+  border-width: 2.5px;
+}
+.reel-quote {
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+@media (min-width: 768px) {
+  .reel-card {
+    width: 194px;
+  }
+}
+
+/* Benefits Deck Compact Stage */
+.deck-stage {
+  height: 306px;
+}
+.deck-card-img {
+  height: 144px;
+}
+@media (min-width: 768px) {
+  .deck-stage {
+    height: 324px;
+  }
+  .deck-card-img {
+    height: 154px;
+  }
+}
+
+/* Student Sample Tiles — Crisp Compact Sizing */
+.sample-tile {
+  width: 146px;
+  height: 132px;
+  border-radius: 14px;
+}
+@media (min-width: 768px) {
+  .sample-tile {
+    width: 166px;
+    height: 146px;
+  }
+}
+
+/* Section 6: 25-Day Curriculum — 2x2 Grid on Tablet & PC (50% shorter!) */
+.tl-img {
+  aspect-ratio: 16 / 9;
+  max-height: 165px;
+}
+.proof-box {
+  max-width: 540px;
+  margin-top: 18px;
+  padding: 14px 16px;
+}
+.proof-img-wrap {
+  aspect-ratio: 16 / 9;
+  max-height: 235px;
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding-left: 0;
+  }
+  .timeline::before,
+  .tl-dot {
+    display: none;
+  }
+  .tl-item {
+    margin-bottom: 0;
+  }
+  .tl-card {
+    height: 100%;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+}
+
+/* Section 7: 6-Card Symmetric Studio-Framed Book Shop (#books) */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px auto 18px;
+}
+
+@media (min-width: 640px) {
+  .books-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .books-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 1040px;
+  }
+}
+
+.book-card,
+.book-combo-card {
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.book-cover-btn {
+  aspect-ratio: auto;
+  height: 152px;
+  padding: 10px;
+  background: #F1F6F3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-cover-btn img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 8px 18px -6px rgba(11, 61, 36, 0.32);
+}
+
+@media (min-width: 768px) {
+  .book-cover-btn {
+    height: 184px;
+    padding: 12px;
+  }
+}
+
+.book-body {
+  padding: 10px;
+  gap: 5px;
+}
+
+@media (min-width: 768px) {
+  .book-body {
+    padding: 12px 14px;
+  }
+}
+
+.book-title {
+  font-size: 0.9rem;
+}
+
+.book-sub {
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.book-select-btn {
+  margin-top: 4px;
+  padding: 7px 8px;
+  font-size: 0.78rem;
+}
+
+/* Highlighted 6th Combo Package Card */
+.book-combo-card {
+  background: linear-gradient(155deg, var(--g900) 0%, var(--g850) 65%, #125835 100%);
+  border: 2px solid rgba(252, 211, 77, 0.55);
+  box-shadow: var(--shadow-card);
+  color: #fff;
+}
+
+.book-combo-top {
+  height: 152px;
+  padding: 10px 10px 6px;
+  background: rgba(4, 21, 12, 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .book-combo-top {
+    height: 184px;
+    padding: 12px 12px 8px;
+  }
+}
+
+.book-combo-top .combo-badge {
+  margin-bottom: 4px;
+  font-size: 0.7rem;
+  padding: 3px 9px;
+}
+
+.combo-mini-fan {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 102px;
+}
+
+@media (min-width: 768px) {
+  .combo-mini-fan {
+    height: 126px;
+  }
+}
+
+.combo-mini-fan img {
+  height: 100%;
+  width: auto;
+  border-radius: 5px;
+  border: 1.5px solid #fff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+.combo-mini-fan img:nth-child(1) { transform: rotate(-8deg) translateX(14px); z-index: 1; }
+.combo-mini-fan img:nth-child(2) { transform: translateY(-4px); z-index: 3; }
+.combo-mini-fan img:nth-child(3) { transform: rotate(8deg) translateX(-14px); z-index: 2; }
+
+.combo-card-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+.combo-card-prices .combo-new-price {
+  font-size: 1.35rem;
+}
+.combo-card-btn {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.book-order-card {
+  max-width: 1040px;
+  padding: clamp(14px, 2.4vw, 22px);
+}
+
+/* Section 8, 9, 10: Compact Grids & Balanced Photos */
+.wa-step-img {
+  aspect-ratio: 16 / 9;
+  max-height: 158px;
+}
+
+.vs-img {
+  aspect-ratio: 16 / 9;
+  max-height: 150px;
+  background: #F1F6F3;
+}
+.vs-img img[src*="book_bangla"] {
+  object-fit: contain;
+  padding: 6px;
+}
+
+@media (min-width: 768px) {
+  .value-stack {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .vs-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px;
+    height: 100%;
+  }
+}
+
+/* Section 11: Compact Side-by-Side Comparison Even on Mobile! */
+.compare-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-width: 740px;
+  margin-inline: auto;
+}
+.compare-card {
+  padding: 10px;
+}
+.compare-img {
+  aspect-ratio: 4 / 3;
+  max-height: 185px;
+}
+.compare-label {
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+/* Section 12: Capped Official Flyer & Compact Teacher Gallery */
+.flyer-preview-btn {
+  background: #F2F7F3;
+}
+.flyer-preview-btn img {
+  max-height: 310px;
+  width: 100%;
+  object-fit: contain;
+}
+.teacher-tile {
+  width: 132px;
+  height: 120px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

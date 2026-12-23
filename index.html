@@ -135,54 +135,67 @@
   <!-- Preload local UN Bangla WOFF2 fonts for zero-delay authentic Bengali rendering -->
   <link rel="preload" href="/fonts/un-bangla/un-bangla-bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/un-bangla/un-bangla-regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
+  <header class="brand-bar">
+    <div class="container brand-bar-inner">
+      <a href="#top" class="brand-lockup" aria-label="আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি হোম">
+        <span class="brand-logo-wrap">
+          <img src="/assets/fb/logo.webp" alt="আল মাদীনা হস্তলিপি একাডেমি লোগো" width="40" height="40" fetchpriority="high" decoding="async" />
+        </span>
+        <span class="brand-titles">
+          <span class="brand-bn">আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি</span>
+          <span class="brand-en">Al Madina Handwriting Academy</span>
+        </span>
+      </a>
+
+      <nav class="brand-bar-nav" aria-label="মূল নেভিগেশন">
+        <a href="#video">ভিডিও</a>
+        <a href="#curriculum">২৫ দিনের রুটিন</a>
+        <a href="#books">বই শপ</a>
+        <a href="#pricing">কোর্স ফি</a>
+        <a href="#faq">প্রশ্নোত্তর</a>
+      </nav>
+
+      <div class="brand-bar-actions">
+        <a href="tel:+8801799903131" class="call-chip" aria-label="কল করুন +880 1799-903131">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>01799-903131</span>
+        </a>
+        <a href="#enroll" class="enroll-mini-btn">ভর্তি হোন</a>
+      </div>
+    </div>
+
+    <nav class="mobile-quick-nav" aria-label="দ্রুত সেকশন নেভিগেশন">
+      <a href="#video">ভিডিও</a>
+      <a href="#books">বই শপ (১০০৳)</a>
+      <a href="#curriculum">২৫ দিনের রুটিন</a>
+      <a href="#pricing">কোর্স ফি</a>
+      <a href="#enroll">ভর্তি ফরম</a>
+      <a href="#faq">প্রশ্নোত্তর</a>
+    </nav>
+  </header>
+
   <main id="top">
     <!-- ====================================================================
-         SECTION 1: HERO SECTION (Integrated Brand Header + Punchy Hero)
+         SECTION 1: HERO SECTION (Compact Above-the-Fold Editorial Hero)
          ==================================================================== -->
-    <section class="hero-sec bg-dots">
-      <header class="brand-bar">
-        <div class="container brand-bar-inner">
-          <a href="#top" class="brand-lockup" aria-label="আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি হোম">
-            <span class="brand-logo-wrap">
-              <img src="/assets/fb/logo.webp" alt="আল মাদীনা হস্তলিপি একাডেমি লোগো" width="44" height="44" fetchpriority="high" decoding="async" />
-            </span>
-            <span class="brand-titles">
-              <span class="brand-bn">আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমি</span>
-              <span class="brand-en">Al Madina Handwriting Academy</span>
-            </span>
-          </a>
-
-          <nav class="brand-bar-nav" aria-label="মূল নেভিগেশন">
-            <a href="#video">ভিডিও দেখুন</a>
-            <a href="#curriculum">২৫ দিনের রুটিন</a>
-            <a href="#books">বই অর্ডার</a>
-            <a href="#pricing">কোর্স ফি</a>
-            <a href="#faq">প্রশ্নোত্তর</a>
-          </nav>
-
-          <div class="brand-bar-actions">
-            <a href="tel:+8801799903131" class="call-chip" aria-label="কল করুন +880 1799-903131">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>01799-903131</span>
-            </a>
-            <a href="#enroll" class="enroll-mini-btn">ভর্তি হোন</a>
-          </div>
-        </div>
-      </header>
-
+    <section class="hero-sec">
       <div class="container text-center hero-content">
         <h1 class="hero-h1">মাত্র ২৫ দিনে,</h1>
         <p class="hero-subheadline">
           প্রতিদিন ১ ঘণ্টা অনলাইন ক্লাস করেই <span class="text-green">১ম–১০ম শ্রেণির</span> শিক্ষার্থীদের হাতের লেখা হবে সবচেয়ে সুন্দর!
         </p>
 
-        <p class="hero-callout-title">এই কোর্সে</p>
         <p class="hero-promise">
           <span>এমন কিছু গোপন টেকনিক আপনার সন্তান শিখবে যা ক্লাসের বাকি স্টুডেন্টস তো বটেই, সাধারণ শিক্ষকরাও জানেন না!</span>
         </p>
+
+        <div class="hero-cta-row">
+          <a href="#enroll" class="btn-primary hero-btn-main">কোর্সে ভর্তি হোন (১,৫৫০৳)</a>
+          <a href="#books" class="hero-btn-alt">হস্তলিপি বই অর্ডার (১০০৳)</a>
+        </div>
       </div>
 
       <!-- Real Al Madina Student & Handwriting Strip -->
@@ -236,7 +249,7 @@
     <!-- ====================================================================
          SECTION 2: 30-SECOND VIDEO GLASS CARD
          ==================================================================== -->
-    <section class="section video-sec" id="video">
+    <section class="section video-sec sec-band-soft" id="video">
       <div class="container">
         <div class="video-glass-card reveal">
           <div class="text-center">
@@ -293,7 +306,7 @@
     <!-- ====================================================================
          SECTION 3: PARENT & STUDENT VIDEO TESTIMONIALS
          ==================================================================== -->
-    <section class="section">
+    <section class="section sec-band-white">
       <div class="container text-center reveal">
         <div class="pill-green">অভিভাবক ও শিক্ষার্থীদের মুখ থেকে শুনুন</div>
         <div class="down-chevrons" aria-hidden="true">
@@ -366,7 +379,7 @@
     <!-- ====================================================================
          SECTION 4: BENEFITS FANNED DECK + GUARANTEE
          ==================================================================== -->
-    <section class="section">
+    <section class="section sec-band-sage">
       <div class="container text-center reveal">
         <h2 class="sec-h2"><span class="text-green">হাতের লেখা সুন্দর হলে</span><br />আপনার সন্তান যে যে সুযোগ সুবিধা পাচ্ছে</h2>
 
@@ -449,7 +462,7 @@
     <!-- ====================================================================
          SECTION 5: STUDENT SAMPLES 2-ROW SHOWCASE
          ==================================================================== -->
-    <section class="section">
+    <section class="section sec-band-ivory">
       <div class="container text-center reveal">
         <h2 class="sec-h2">কল্পনা করুন, <span class="text-green">মাত্র ২৫ দিনেই</span><br />আপনার সন্তানের হাতের লেখাও ক্লাসের সবচেয়ে সুন্দর!</h2>
         <p class="sec-sub">যেকোনো ছবিতে ক্লিক করে আমাদের শিক্ষার্থীদের বাস্তব অনুশীলন ও লেখার মান বড় করে দেখুন।</p>
@@ -502,7 +515,7 @@
     <!-- ====================================================================
          SECTION 6: 25-DAY CURRICULUM TIMELINE + PROOF VIEWER
          ==================================================================== -->
-    <section class="section" id="curriculum">
+    <section class="section sec-band-white" id="curriculum">
       <div class="container">
         <div class="text-center reveal">
           <div class="pill-green">কোর্সে যা যা থাকছে</div>
@@ -581,43 +594,24 @@
     <!-- ====================================================================
          SECTION 7: 5 OFFICIAL HANDWRITING BOOKS — PRODUCT SHOP (#books)
          ==================================================================== -->
-    <section class="section books-sec" id="books">
+    <section class="section books-sec sec-band-shop" id="books">
       <div class="container">
         <div class="text-center reveal">
-          <div class="pill-green">আল মদিনা একাডেমির অফিশিয়াল হস্তলিপি বই শপ</div>
-          <h2 class="sec-h2" style="margin-top: 10px;">আমাদের <span class="text-green">৫টি বিশেষ হস্তলিপি বই</span> আলাদা বা প্যাকেজে অর্ডার করুন</h2>
-          <p class="sec-sub">লেখক ও প্রশিক্ষক <strong>মাওলানা ইব্রাহীম বিন দেলোয়ার</strong> রচিত বাংলা, ইংরেজি, আরবি (নাস্খ ও রুক'আ) এবং উর্দু হাতের লেখা সুন্দর করার ৫টি অনুশীলন বই। প্রতিটি আলাদা <strong>১০০ টাকা</strong>, আর ৫টি একসাথে নিলে <strong>মাত্র ৪০০ টাকা!</strong></p>
+          <div class="pill-green">অফিশিয়াল হস্তলিপি বই শপ</div>
+          <h2 class="sec-h2" style="margin-top: 8px;">আমাদের <span class="text-green">৫টি বিশেষ হস্তলিপি বই</span> আলাদা বা প্যাকেজে অর্ডার করুন</h2>
+          <p class="sec-sub">লেখক ও প্রশিক্ষক <strong>মাওলানা ইব্রাহীম বিন দেলোয়ার</strong> রচিত ৫টি অনুশীলন বই—প্রতিটি আলাদা <strong>১০০ টাকা</strong>, আর সব ৫টি একসাথে নিলে <strong>মাত্র ৪০০ টাকা (১০০ টাকা সাশ্রয়)!</strong></p>
         </div>
 
-        <!-- Combo Package Highlight Banner -->
-        <div class="books-combo-banner reveal">
-          <div class="combo-copy">
-            <span class="combo-badge">সেরা অফার • ১০০ টাকা সাশ্রয়!</span>
-            <h3 class="combo-title">সম্পূর্ণ ৫টি বইয়ের কম্বো প্যাকেজ</h3>
-            <p class="combo-desc">বাংলা + ইংরেজী + খত্বে নাস্খ + খত্বে রুক'আ + খত্বে উর্দূ — সবগুলো বই একসাথে নিলে ৫০০ টাকার বদলে মাত্র ৪০০ টাকা (ক্যাশ অন ডেলিভারি)।</p>
-          </div>
-          <div class="combo-cta-col">
-            <div class="combo-price-box">
-              <span class="combo-old-price">৫০০৳</span>
-              <span class="combo-new-price">৪০০৳</span>
-            </div>
-            <button type="button" class="btn-primary combo-order-btn" id="selectAllBooksBtn">
-              সব ৫টি বই অর্ডার করুন (৪০০৳)
-            </button>
-          </div>
-        </div>
-
-        <!-- 5 Real Book Product Cards -->
+        <!-- 6-Card Symmetric Shop Grid (5 Books + 1 Combo Package = 2x3 Mobile, 3x2 Tablet & PC) -->
         <div class="books-grid" id="booksGrid">
           <article class="book-card selected reveal" data-book-id="bangla" data-book-name="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল" data-book-price="100">
             <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_bangla.webp" data-caption="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
               <img src="/assets/books/book_bangla_thumb.webp" alt="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০ টাকা</span>
+              <span class="book-price-tag">১০০৳</span>
             </button>
             <div class="book-body">
-              <h3 class="book-title">বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল</h3>
-              <p class="book-sub">বাংলা স্বরবর্ণ, ব্যঞ্জনবর্ণ, মাত্রা ও যুক্তবর্ণ সুন্দর করার ধাপে ধাপে অনুশীলন বই।</p>
-              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <h3 class="book-title">বাংলা হস্তলিপি</h3>
+              <p class="book-sub">বাংলা বর্ণমালা, মাত্রা ও যুক্তবর্ণ সুন্দর করার অনুশীলন বই।</p>
               <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
             </div>
           </article>
@@ -625,12 +619,11 @@
           <article class="book-card selected reveal" data-book-id="english" data-book-name="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল" data-book-price="100">
             <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_english.webp" data-caption="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
               <img src="/assets/books/book_english_thumb.webp" alt="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০ টাকা</span>
+              <span class="book-price-tag">১০০৳</span>
             </button>
             <div class="book-body">
-              <h3 class="book-title">ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল</h3>
-              <p class="book-sub">Capital ও Small লেটার থেকে দ্রুত ও ছন্দময় ইংরেজি হাতের লেখা শেখার গাইডবুক।</p>
-              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <h3 class="book-title">ইংরেজী হস্তলিপি</h3>
+              <p class="book-sub">Capital ও Small লেটার থেকে সুন্দর ইংরেজি লেখার গাইড।</p>
               <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
             </div>
           </article>
@@ -638,12 +631,11 @@
           <article class="book-card selected reveal" data-book-id="naskh" data-book-name="খত্বে নাস্খ (خط النسخ) সুন্দর করার কলা-কৌশল" data-book-price="100">
             <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_naskh.webp" data-caption="খত্বে নাস্খ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
               <img src="/assets/books/book_naskh_thumb.webp" alt="খত্বে নাস্খ আরবি হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০ টাকা</span>
+              <span class="book-price-tag">১০০৳</span>
             </button>
             <div class="book-body">
-              <h3 class="book-title">খত্বে নাস্খ (خط النسخ) সুন্দর করার কলা-কৌশল</h3>
-              <p class="book-sub">কুরআন ও আরবি নাস্খ লিপির প্রতিটি হরফের সঠিক মাপ ও সুন্দর টান শেখার বই।</p>
-              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <h3 class="book-title">খত্বে নাস্খ (আরবি)</h3>
+              <p class="book-sub">কুরআন ও আরবি নাস্খ লিপির সঠিক মাপ শেখার অনুশীলন বই।</p>
               <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
             </div>
           </article>
@@ -651,12 +643,11 @@
           <article class="book-card selected reveal" data-book-id="ruqa" data-book-name="খত্বে রুক'আ (خط الرقعة) সুন্দর করার কলা-কৌশল" data-book-price="100">
             <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_ruqa.webp" data-caption="খত্বে রুক'আ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
               <img src="/assets/books/book_ruqa_thumb.webp" alt="খত্বে রুক'আ আরবি হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০ টাকা</span>
+              <span class="book-price-tag">১০০৳</span>
             </button>
             <div class="book-body">
-              <h3 class="book-title">খত্বে রুক'আ (خط الرقعة) সুন্দর করার কলা-কৌশল</h3>
-              <p class="book-sub">দ্রুত, পরিচ্ছন্ন ও নান্দনিক আরবি রুক'আ হস্তলিপি আয়ত্ত করার সহজ অনুশীলন বই।</p>
-              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <h3 class="book-title">খত্বে রুক'আ (আরবি)</h3>
+              <p class="book-sub">দ্রুত ও নান্দনিক আরবি রুক'আ লিপি আয়ত্ত করার সহজ বই।</p>
               <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
             </div>
           </article>
@@ -664,13 +655,35 @@
           <article class="book-card selected reveal" data-book-id="urdu" data-book-name="খত্বে উর্দূ (خط اردو) সুন্দর করার কলা-কৌশল" data-book-price="100">
             <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_urdu.webp" data-caption="খত্বে উর্দূ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
               <img src="/assets/books/book_urdu_thumb.webp" alt="খত্বে উর্দূ হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০ টাকা</span>
+              <span class="book-price-tag">১০০৳</span>
             </button>
             <div class="book-body">
-              <h3 class="book-title">খত্বে উর্দূ (خط اردو) সুন্দর করার কলা-কৌশল</h3>
-              <p class="book-sub">উর্দু বর্ণমালা ও সুন্দর হস্তলিপি সহজে শেখার জন্য বিশেষভাবে সাজানো বই।</p>
-              <span class="book-author">লেখক: মাওলানা ইব্রাহীম বিন দেলোয়ার</span>
+              <h3 class="book-title">খত্বে উর্দূ</h3>
+              <p class="book-sub">উর্দু বর্ণমালা ও সুন্দর হস্তলিপি সহজে শেখার অনুশীলন বই।</p>
               <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+            </div>
+          </article>
+
+          <!-- 6th Card: Highlighted Full 5-Book Combo Package (Makes grid symmetric on Mobile, Tablet & PC!) -->
+          <article class="book-combo-card reveal">
+            <div class="book-combo-top">
+              <span class="combo-badge">সেরা অফার • ১০০৳ সাশ্রয়</span>
+              <div class="combo-mini-fan" aria-hidden="true">
+                <img src="/assets/books/book_bangla_thumb.webp" alt="" loading="lazy" width="400" height="518" decoding="async" />
+                <img src="/assets/books/book_english_thumb.webp" alt="" loading="lazy" width="400" height="518" decoding="async" />
+                <img src="/assets/books/book_naskh_thumb.webp" alt="" loading="lazy" width="400" height="518" decoding="async" />
+              </div>
+            </div>
+            <div class="book-body">
+              <h3 class="book-title" style="color: #fff;">সব ৫টি বইয়ের ফুল প্যাকেজ</h3>
+              <p class="book-sub" style="color: rgba(238,246,241,0.88);">বাংলা, ইংরেজি, নাস্খ, রুক'আ ও উর্দু—একসাথে নিলে ৫০০৳ নয়, মাত্র ৪০০৳!</p>
+              <div class="combo-card-prices">
+                <span class="combo-old-price">৫০০৳</span>
+                <span class="combo-new-price">৪০০৳</span>
+              </div>
+              <button type="button" class="btn-primary combo-card-btn" id="selectAllBooksBtn">
+                ফুল প্যাকেজ বেছে নিন
+              </button>
             </div>
           </article>
         </div>
@@ -756,7 +769,7 @@
     <!-- ====================================================================
          SECTION 8: 24/7 WHATSAPP DEDICATED TEACHER SUPPORT
          ==================================================================== -->
-    <section class="section">
+    <section class="section sec-band-white">
       <div class="container">
         <div class="text-center reveal">
           <div class="pill-green">২৪ ঘণ্টাই WhatsApp-এ থাকবেন ডেডিকেটেড শিক্ষক!</div>
@@ -798,7 +811,7 @@
     <!-- ====================================================================
          SECTION 9: 4 PROGRESSIVE EXAMS & PARENT ZOOM MEETING
          ==================================================================== -->
-    <section class="section">
+    <section class="section sec-band-sage">
       <div class="container">
         <div class="text-center reveal">
           <div class="pill-outline">ধারাবাহিক মূল্যায়ন ও অভিভাবক মিটিং</div>
@@ -849,7 +862,7 @@
     <!-- ====================================================================
          SECTION 10: COURSE FEE, BATCHES & 4-STEP VALUE STACK
          ==================================================================== -->
-    <section class="section" id="pricing">
+    <section class="section sec-band-ivory" id="pricing">
       <div class="container">
         <div class="pricing-hero-card reveal">
           <span class="pill-outline">কোর্স ফি — সম্পূর্ণ প্যাকেজ</span>
@@ -948,7 +961,7 @@
     <!-- ====================================================================
          SECTION 11: PANJABI VS. LIFETIME SKILL + PLAN SUMMARY & ANCHOR CARD
          ==================================================================== -->
-    <section class="section">
+    <section class="section sec-band-cream">
       <div class="container text-center reveal">
         <h2 class="sec-h2">বাজার থেকে ভালো মানের একটি পাঞ্জাবি কিনতেও আজ <span class="text-green">১,৫৫০ টাকার বেশি</span> লাগে,</h2>
         <p class="sec-sub">যা কিছুদিন পর আর পরা যায় না। আপনার সন্তানের জন্য কোনটি বেশি মূল্যবান, নিজেই ভেবে দেখুন।</p>
@@ -1007,7 +1020,7 @@
     <!-- ====================================================================
          SECTION 12: EXPERT TEACHERS & OFFICIAL ACADEMY FLYER
          ==================================================================== -->
-    <section class="section">
+    <section class="section sec-band-white">
       <div class="container reveal">
         <div class="text-center">
           <div class="pill-outline">অভিজ্ঞ প্রশিক্ষকবৃন্দ</div>
@@ -1061,7 +1074,7 @@
     <!-- ====================================================================
          SECTION 13: ACTIONABLE ENROLLMENT FORM (#enroll)
          ==================================================================== -->
-    <section class="section enroll-sec bg-dots" id="enroll">
+    <section class="section enroll-sec sec-band-enroll" id="enroll">
       <div class="container enroll-grid">
         <div class="reveal">
           <div class="pill-green" style="margin-bottom: 12px;">আল মদিনা একাডেমির সাফল্যের যাত্রা</div>
@@ -1234,7 +1247,7 @@
     <!-- ====================================================================
          SECTION 14: FAQ ACCORDION (#faq)
          ==================================================================== -->
-    <section class="section" id="faq">
+    <section class="section sec-band-ivory" id="faq">
       <div class="container faq-grid">
         <div class="reveal">
           <h2 class="sec-h2" style="margin: 0 0 8px;">ভর্তি সম্পর্কে <span class="text-green">জেনে নিন</span></h2>
