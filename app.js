@@ -311,8 +311,79 @@
   });
 
   /* ========================================================================
-     7. Batch Selector Cards -> Sync with Enrollment Form
+     7. Instant Form Modal Controller (#enrollModalShell & #bookOrderModalShell)
+        + Batch Selector Sync + Zero-Scroll Enrollment CTA Interception
      ======================================================================== */
+  const enrollModalShell = document.getElementById('enrollModalShell');
+  const bookOrderModalShell = document.getElementById('bookOrderModalShell');
+  const formModalShells = [enrollModalShell, bookOrderModalShell].filter(Boolean);
+
+  function syncBodyScrollLock() {
+    const anyFormOpen = formModalShells.some((el) => el.classList.contains('is-modal-open'));
+    const anyOtherModalOpen = [reelModal, zoomModal, privacyModal].some((m) => m && !m.hidden);
+    document.body.style.overflow = anyFormOpen || anyOtherModalOpen ? 'hidden' : '';
+  }
+
+  function closeFormModal(shell) {
+    if (!shell) return;
+    shell.classList.remove('is-modal-open');
+    shell.removeAttribute('role');
+    shell.removeAttribute('aria-modal');
+    syncBodyScrollLock();
+    if (typeof window.__syncBookCartFloat === 'function') window.__syncBookCartFloat();
+  }
+
+  function closeAllFormModals() {
+    formModalShells.forEach((s) => {
+      s.classList.remove('is-modal-open');
+      s.removeAttribute('role');
+      s.removeAttribute('aria-modal');
+    });
+    syncBodyScrollLock();
+    if (typeof window.__syncBookCartFloat === 'function') window.__syncBookCartFloat();
+  }
+
+  function openFormModal(shell) {
+    if (!shell) return;
+    closeAllFormModals();
+    shell.classList.add('is-modal-open');
+    shell.setAttribute('role', 'dialog');
+    shell.setAttribute('aria-modal', 'true');
+    const innerCard = shell.firstElementChild;
+    if (innerCard) innerCard.scrollTop = 0;
+    shell.scrollTop = 0;
+    syncBodyScrollLock();
+    if (typeof window.__syncBookCartFloat === 'function') window.__syncBookCartFloat();
+  }
+
+  document.querySelectorAll('[data-close-form-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-close-form-modal');
+      closeFormModal(targetId ? document.getElementById(targetId) : null);
+    });
+  });
+
+  formModalShells.forEach((shell) => {
+    shell.addEventListener('click', (e) => {
+      if (e.target === shell && shell.classList.contains('is-modal-open')) {
+        closeFormModal(shell);
+      }
+    });
+  });
+
+  // Clicking ANY "ভর্তি হোন" / "#enroll" CTA opens the enrollment form IMMEDIATELY (zero scrolling!)
+  document.querySelectorAll('a[href="#enroll"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (!enrollModalShell) return;
+      e.preventDefault();
+      if (enrollForm && successBox && !successBox.hidden) {
+        enrollForm.hidden = false;
+        successBox.hidden = true;
+      }
+      openFormModal(enrollModalShell);
+    });
+  });
+
   const batchCards = document.querySelectorAll('.batch-card');
   const batchSelect = document.getElementById('batch');
   batchCards.forEach((card) => {
@@ -325,14 +396,14 @@
       });
       card.classList.add('selected');
       const btn = card.querySelector('.batch-choose-btn');
-      if (btn) btn.textContent = 'নির্বাচিত — ফরমে যান';
+      if (btn) btn.textContent = 'নির্বাচিত — ফরম খুলুন';
       if (batchSelect && val) batchSelect.value = val;
     };
 
     card.addEventListener('click', (e) => {
       selectBatch();
-      if (e.target.closest('.batch-choose-btn') && enrollSection) {
-        enrollSection.scrollIntoView({ behavior: 'smooth' });
+      if (e.target.closest('.batch-choose-btn') && enrollModalShell) {
+        openFormModal(enrollModalShell);
       }
     });
   });
@@ -356,7 +427,7 @@
       if (m) m.hidden = true;
     });
     if (reelFrameHost) reelFrameHost.innerHTML = '';
-    document.body.style.overflow = '';
+    closeAllFormModals();
   }
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -704,9 +775,11 @@
 
   /* ========================================================================
      11. 5-Book Product Store (100 BDT each / 400 BDT All 5 Combo Package)
-         + Automatic Google Sheet & Gmail Order Sync
+         + Instant Order Form Modal + 1-Tap Cancel Controls + Google Sheet Sync
      ======================================================================== */
   const bookCards = Array.from(document.querySelectorAll('#booksGrid .book-card'));
+  const bookComboCard = document.getElementById('bookComboCard');
+  const selectAllBooksBtn = document.getElementById('selectAllBooksBtn');
   const bookOrderForm = document.getElementById('bookOrderForm');
   const bookOrderBox = document.getElementById('bookOrderBox');
   const bookSelectedLabel = document.getElementById('bookSelectedLabel');
@@ -718,6 +791,10 @@
   const bookReceiptSummary = document.getElementById('bookReceiptSummary');
   const bookReceiptWaBtn = document.getElementById('bookReceiptWaBtn');
   const resetBookOrderBtn = document.getElementById('resetBookOrderBtn');
+  const bookCartFloat = document.getElementById('bookCartFloat');
+  const bookCartFloatText = document.getElementById('bookCartFloatText');
+  const bookCartFloatClearBtn = document.getElementById('bookCartFloatClearBtn');
+  const bookCartFloatOpenBtn = document.getElementById('bookCartFloatOpenBtn');
 
   function enToBnDigits(num) {
     const bn = '০১২৩৪৫৬৭৮৯';
@@ -734,6 +811,7 @@
         return {
           id: c.dataset.bookId || '',
           name: c.dataset.bookName || '',
+          shortName: c.dataset.bookShort || (c.dataset.bookName || '').replace(' সুন্দর করার কলা-কৌশল', ''),
           price: Number(c.dataset.bookPrice) || 100,
           imageUrl: imgPath.startsWith('http') ? imgPath : `${origin}${imgPath}`,
         };
@@ -743,7 +821,7 @@
   function calcBookPricing(selected) {
     const count = selected.length;
     if (count === 0) {
-      return { count: 0, total: 0, isPackage: false, label: 'কোনো বই নির্বাচন করা হয়নি — উপর থেকে অন্তত ১টি বই বেছে নিন' };
+      return { count: 0, total: 0, isPackage: false, label: 'কোনো বই নির্বাচিত নেই — নিচের বইয়ের নামে ক্লিক করে বেছে নিন' };
     }
     if (count === bookCards.length && bookCards.length === 5) {
       return {
@@ -762,6 +840,31 @@
     };
   }
 
+  function openBookOrderInstant() {
+    if (!bookOrderModalShell) return;
+    if (bookOrderForm && bookOrderSuccess && !bookOrderSuccess.hidden) {
+      bookOrderForm.hidden = false;
+      bookOrderSuccess.hidden = true;
+    }
+    openFormModal(bookOrderModalShell);
+  }
+
+  function syncBookCartFloat() {
+    if (!bookCartFloat) return;
+    const selected = getSelectedBooks();
+    const pricing = calcBookPricing(selected);
+    const anyModalOpen = formModalShells.some((s) => s.classList.contains('is-modal-open'));
+    const show = pricing.count > 0 && !anyModalOpen;
+    bookCartFloat.hidden = !show;
+    document.body.classList.toggle('has-book-cart', show);
+    if (show && bookCartFloatText) {
+      bookCartFloatText.textContent = pricing.isPackage
+        ? `৫টি বই প্যাকেজ • ৪০০ টাকা`
+        : `${enToBnDigits(pricing.count)}টি বই নির্বাচিত • ${enToBnDigits(pricing.total)} টাকা`;
+    }
+  }
+  window.__syncBookCartFloat = syncBookCartFloat;
+
   function updateBookStoreUI() {
     if (!bookCards.length) return;
     bookCards.forEach((card) => {
@@ -769,12 +872,22 @@
       const btn = card.querySelector('.book-select-btn');
       if (btn) {
         btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        btn.textContent = isSelected ? '✓ নির্বাচিত (১০০৳)' : '+ অর্ডারে যোগ করুন (১০০৳)';
+        btn.textContent = isSelected ? '✕ বাতিল করুন' : '+ অর্ডার করুন (১০০৳)';
       }
     });
 
     const selected = getSelectedBooks();
     const pricing = calcBookPricing(selected);
+
+    if (bookComboCard) {
+      bookComboCard.classList.toggle('is-all-selected', pricing.isPackage);
+    }
+    if (selectAllBooksBtn) {
+      selectAllBooksBtn.textContent = pricing.isPackage
+        ? '✕ প্যাকেজ বাতিল করুন'
+        : 'ফুল প্যাকেজ অর্ডার (৪০০৳)';
+    }
+
     if (bookSelectedLabel) bookSelectedLabel.textContent = pricing.label;
     if (bookTotalPriceEl) bookTotalPriceEl.textContent = `${enToBnDigits(pricing.total)} টাকা`;
     if (bookOrderSubmitBtn) {
@@ -783,30 +896,67 @@
           ? `বই অর্ডার কনফার্ম করুন (${enToBnDigits(pricing.total)} টাকা)`
           : 'বই নির্বাচন করে অর্ডার কনফার্ম করুন';
     }
+
     if (bookSelectedChips) {
       bookSelectedChips.innerHTML = '';
-      selected.forEach((b) => {
-        const span = document.createElement('span');
-        span.className = 'book-selected-chip';
-        span.textContent = b.name.replace(' সুন্দর করার কলা-কৌশল', '');
-        bookSelectedChips.appendChild(span);
+      bookCards.forEach((card) => {
+        const isSelected = card.classList.contains('selected');
+        const shortName = card.dataset.bookShort || (card.dataset.bookName || '').replace(' সুন্দর করার কলা-কৌশল', '');
+        const chipBtn = document.createElement('button');
+        chipBtn.type = 'button';
+        chipBtn.className = 'book-chip-toggle' + (isSelected ? ' is-selected' : '');
+        chipBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          chipBtn.title = `${shortName} বাতিল করুন`;
+          chipBtn.innerHTML = `<span>✓ ${shortName}</span><span class="chip-x" aria-hidden="true">×</span>`;
+        } else {
+          chipBtn.title = `${shortName} যোগ করুন`;
+          chipBtn.textContent = `+ ${shortName}`;
+        }
+        chipBtn.addEventListener('click', () => {
+          card.classList.toggle('selected');
+          updateBookStoreUI();
+        });
+        bookSelectedChips.appendChild(chipBtn);
       });
     }
+
     if (pricing.count > 0) setFieldError('bookItems', '');
+    syncBookCartFloat();
   }
 
   bookCards.forEach((card) => {
-    const btn = card.querySelector('.book-select-btn');
-    btn?.addEventListener('click', () => {
-      card.classList.toggle('selected');
+    const selectBtn = card.querySelector('.book-select-btn');
+    selectBtn?.addEventListener('click', () => {
+      const wasSelected = card.classList.contains('selected');
+      if (wasSelected) {
+        card.classList.remove('selected');
+        updateBookStoreUI();
+      } else {
+        card.classList.add('selected');
+        updateBookStoreUI();
+        openBookOrderInstant();
+      }
+    });
+
+    const cancelBadge = card.querySelector('.book-cancel-badge');
+    cancelBadge?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      card.classList.remove('selected');
       updateBookStoreUI();
     });
   });
 
-  document.getElementById('selectAllBooksBtn')?.addEventListener('click', () => {
-    bookCards.forEach((c) => c.classList.add('selected'));
-    updateBookStoreUI();
-    bookOrderBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  selectAllBooksBtn?.addEventListener('click', () => {
+    const allSelected = bookCards.every((c) => c.classList.contains('selected'));
+    if (allSelected) {
+      bookCards.forEach((c) => c.classList.remove('selected'));
+      updateBookStoreUI();
+    } else {
+      bookCards.forEach((c) => c.classList.add('selected'));
+      updateBookStoreUI();
+      openBookOrderInstant();
+    }
   });
 
   document.getElementById('bookPickAllBtn')?.addEventListener('click', () => {
@@ -817,7 +967,15 @@
   document.getElementById('bookClearAllBtn')?.addEventListener('click', () => {
     bookCards.forEach((c) => c.classList.remove('selected'));
     updateBookStoreUI();
-    document.getElementById('booksGrid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  bookCartFloatOpenBtn?.addEventListener('click', () => {
+    openBookOrderInstant();
+  });
+
+  bookCartFloatClearBtn?.addEventListener('click', () => {
+    bookCards.forEach((c) => c.classList.remove('selected'));
+    updateBookStoreUI();
   });
 
   ['bookCustomerName', 'bookPhone', 'bookAddress'].forEach((field) => {

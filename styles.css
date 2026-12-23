@@ -172,11 +172,7 @@ button:active,
   padding-block: var(--sec-y);
 }
 
-/* Skip off-screen layout/paint during initial mobile render */
-.section:not(.video-sec) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 580px;
-}
+/* Ensure exact layout heights so anchor jumps (#enroll, #books, #pricing) land accurately */
 
 .text-center { text-align: center; }
 .text-green { color: var(--g700); }
@@ -3537,6 +3533,328 @@ textarea.form-input {
 .teacher-tile {
   width: 132px;
   height: 120px;
+}
+
+/* ==========================================================================
+   V10 INSTANT FORM MODALS, BOOK CANCEL CONTROLS & EXACT SCROLL FIX
+   ========================================================================== */
+.book-cover-wrap {
+  position: relative;
+  width: 100%;
+}
+.book-cover-wrap .book-cover-btn {
+  width: 100%;
+}
+
+/* Red Cancel Pill at top-left of selected book covers */
+.book-cancel-badge {
+  display: none;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid #FCA5A5;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  box-shadow: 0 4px 10px rgba(185, 28, 28, 0.34);
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.book-cancel-badge:hover,
+.book-cancel-badge:active {
+  background: #B91C1C;
+  transform: scale(1.04);
+}
+.book-card.selected .book-cancel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Clear Select vs Cancel button states on book cards */
+.book-card .book-select-btn {
+  background: var(--g800);
+  color: #FFFFFF;
+  border: 1.5px solid var(--g800);
+}
+.book-card .book-select-btn:hover {
+  background: var(--g700);
+  border-color: var(--g700);
+}
+.book-card.selected .book-select-btn {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1.5px solid #F87171;
+}
+.book-card.selected .book-select-btn:hover,
+.book-card.selected .book-select-btn:active {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+}
+
+.book-combo-card.is-all-selected .combo-card-btn {
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+  border-color: #FCA5A5;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px -6px rgba(185, 28, 28, 0.55);
+}
+
+/* Clear Danger Cancel-All button & Interactive Book Toggle Chips inside Order Form */
+.book-chip-btn.danger-ghost {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1.5px solid #FCA5A5;
+}
+.book-chip-btn.danger-ghost:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+}
+
+.book-selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.book-chip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid var(--border-mint-strong);
+  background: #FFFFFF;
+  color: var(--ink-secondary);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.book-chip-toggle:hover {
+  border-color: var(--g700);
+  color: var(--g850);
+}
+.book-chip-toggle.is-selected {
+  background: var(--g800);
+  border-color: var(--g800);
+  color: #FFFFFF;
+}
+.book-chip-toggle.is-selected .chip-x {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  line-height: 1;
+}
+.book-chip-toggle.is-selected:hover {
+  background: #B91C1C;
+  border-color: #B91C1C;
+}
+.book-chip-toggle.is-selected:hover .chip-x {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Mobile #enroll Section: Show Enrollment Form FIRST above contact info */
+@media (max-width: 919px) {
+  .enroll-grid > #enrollModalShell {
+    order: -1;
+  }
+}
+
+/* Instant Popup Modal Shell (inline in flow by default, instant modal when .is-modal-open) */
+.form-modal-topbar {
+  display: none;
+}
+
+.form-modal-shell.is-modal-open {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(4, 21, 12, 0.76);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: modalFadeIn 0.16s ease-out;
+}
+
+@media (min-width: 640px) {
+  .form-modal-shell.is-modal-open {
+    align-items: center;
+    padding: 20px;
+  }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.form-modal-shell.is-modal-open > .book-order-card,
+.form-modal-shell.is-modal-open > .enroll-card {
+  width: 100%;
+  max-width: 580px;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 0 16px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--g700);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.form-modal-shell.is-modal-open .form-modal-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 -16px 12px;
+  padding: 12px 16px;
+  background: var(--g850);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(252, 211, 77, 0.35);
+}
+
+.form-modal-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.form-modal-close {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.form-modal-close:hover {
+  background: #DC2626;
+  border-color: #FCA5A5;
+}
+
+/* Keep Enrollment & Book Modals ultra-compact on Mobile so fields fit right away */
+.form-modal-shell.is-modal-open .enroll-steps,
+.form-modal-shell.is-modal-open .enroll-price-top,
+.form-modal-shell.is-modal-open .book-order-head .book-order-title {
+  display: none;
+}
+.form-modal-shell.is-modal-open .form-heading-wrap {
+  margin-bottom: 10px;
+}
+.form-modal-shell.is-modal-open .form-heading-wrap .pill-green {
+  display: none;
+}
+.form-modal-shell.is-modal-open .form-heading-wrap p {
+  margin-top: 0 !important;
+  font-size: 0.86rem !important;
+  color: var(--ink-secondary);
+}
+.form-modal-shell.is-modal-open .book-order-head {
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.form-modal-shell.is-modal-open .book-order-sub {
+  font-size: 0.8rem;
+  margin: 0;
+}
+.form-modal-shell.is-modal-open .book-summary-bar {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.form-modal-shell.is-modal-open .field-group {
+  margin-bottom: 9px;
+}
+.form-modal-shell.is-modal-open textarea.form-input {
+  min-height: 58px;
+}
+
+/* Floating Selected Books Bar (visible when >=1 book selected & modal closed) */
+.book-cart-float {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 44;
+  width: min(calc(100% - 24px), 540px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: var(--g900);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(252, 211, 77, 0.55);
+  box-shadow: 0 14px 32px rgba(4, 21, 12, 0.42);
+}
+.book-cart-float[hidden] {
+  display: none;
+}
+.book-cart-float-info {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  min-width: 0;
+}
+.book-cart-float-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.book-cart-clear-btn {
+  padding: 7px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(252, 165, 165, 0.55);
+  background: rgba(220, 38, 38, 0.22);
+  color: #FEE2E2;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.book-cart-clear-btn:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+.book-cart-open-btn {
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  border: none;
+  background: linear-gradient(135deg, var(--gold-400) 0%, #F59E0B 100%);
+  color: #062516;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.book-cart-open-btn:hover {
+  filter: brightness(1.06);
+}
+body.has-book-cart .sticky-cta-bar {
+  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

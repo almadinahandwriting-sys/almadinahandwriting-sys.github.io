@@ -135,7 +135,7 @@
   <!-- Preload local UN Bangla WOFF2 fonts for zero-delay authentic Bengali rendering -->
   <link rel="preload" href="/fonts/un-bangla/un-bangla-bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/un-bangla/un-bangla-regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="/styles.css?v=10" />
 </head>
 <body>
   <header class="brand-bar">
@@ -604,68 +604,83 @@
 
         <!-- 6-Card Symmetric Shop Grid (5 Books + 1 Combo Package = 2x3 Mobile, 3x2 Tablet & PC) -->
         <div class="books-grid" id="booksGrid">
-          <article class="book-card selected reveal" data-book-id="bangla" data-book-name="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল" data-book-price="100">
-            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_bangla.webp" data-caption="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
-              <img src="/assets/books/book_bangla_thumb.webp" alt="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০৳</span>
-            </button>
+          <article class="book-card reveal" data-book-id="bangla" data-book-name="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল" data-book-short="বাংলা হস্তলিপি" data-book-price="100">
+            <div class="book-cover-wrap">
+              <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_bangla.webp" data-caption="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+                <img src="/assets/books/book_bangla_thumb.webp" alt="বাংলা হস্তলিপি সুন্দর করার কলা-কৌশল বই" loading="lazy" width="400" height="518" decoding="async" />
+                <span class="book-price-tag">১০০৳</span>
+              </button>
+              <button type="button" class="book-cancel-badge" aria-label="বাংলা হস্তলিপি বাতিল করুন">× বাতিল</button>
+            </div>
             <div class="book-body">
               <h3 class="book-title">বাংলা হস্তলিপি</h3>
               <p class="book-sub">বাংলা বর্ণমালা, মাত্রা ও যুক্তবর্ণ সুন্দর করার অনুশীলন বই।</p>
-              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+              <button type="button" class="book-select-btn" aria-pressed="false">+ অর্ডার করুন (১০০৳)</button>
             </div>
           </article>
 
-          <article class="book-card selected reveal" data-book-id="english" data-book-name="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল" data-book-price="100">
-            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_english.webp" data-caption="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
-              <img src="/assets/books/book_english_thumb.webp" alt="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০৳</span>
-            </button>
+          <article class="book-card reveal" data-book-id="english" data-book-name="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল" data-book-short="ইংরেজী হস্তলিপি" data-book-price="100">
+            <div class="book-cover-wrap">
+              <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_english.webp" data-caption="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+                <img src="/assets/books/book_english_thumb.webp" alt="ইংরেজী হস্তলিপি সুন্দর করার কলা-কৌশল বই" loading="lazy" width="400" height="518" decoding="async" />
+                <span class="book-price-tag">১০০৳</span>
+              </button>
+              <button type="button" class="book-cancel-badge" aria-label="ইংরেজী হস্তলিপি বাতিল করুন">× বাতিল</button>
+            </div>
             <div class="book-body">
               <h3 class="book-title">ইংরেজী হস্তলিপি</h3>
               <p class="book-sub">Capital ও Small লেটার থেকে সুন্দর ইংরেজি লেখার গাইড।</p>
-              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+              <button type="button" class="book-select-btn" aria-pressed="false">+ অর্ডার করুন (১০০৳)</button>
             </div>
           </article>
 
-          <article class="book-card selected reveal" data-book-id="naskh" data-book-name="খত্বে নাস্খ (خط النسخ) সুন্দর করার কলা-কৌশল" data-book-price="100">
-            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_naskh.webp" data-caption="খত্বে নাস্খ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
-              <img src="/assets/books/book_naskh_thumb.webp" alt="খত্বে নাস্খ আরবি হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০৳</span>
-            </button>
+          <article class="book-card reveal" data-book-id="naskh" data-book-name="খত্বে নাস্খ (خط النسخ) সুন্দর করার কলা-কৌশল" data-book-short="খত্বে নাস্খ" data-book-price="100">
+            <div class="book-cover-wrap">
+              <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_naskh.webp" data-caption="খত্বে নাস্খ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+                <img src="/assets/books/book_naskh_thumb.webp" alt="খত্বে নাস্খ আরবি হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
+                <span class="book-price-tag">১০০৳</span>
+              </button>
+              <button type="button" class="book-cancel-badge" aria-label="খত্বে নাস্খ বাতিল করুন">× বাতিল</button>
+            </div>
             <div class="book-body">
               <h3 class="book-title">খত্বে নাস্খ (আরবি)</h3>
               <p class="book-sub">কুরআন ও আরবি নাস্খ লিপির সঠিক মাপ শেখার অনুশীলন বই।</p>
-              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+              <button type="button" class="book-select-btn" aria-pressed="false">+ অর্ডার করুন (১০০৳)</button>
             </div>
           </article>
 
-          <article class="book-card selected reveal" data-book-id="ruqa" data-book-name="খত্বে রুক'আ (خط الرقعة) সুন্দর করার কলা-কৌশল" data-book-price="100">
-            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_ruqa.webp" data-caption="খত্বে রুক'আ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
-              <img src="/assets/books/book_ruqa_thumb.webp" alt="খত্বে রুক'আ আরবি হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০৳</span>
-            </button>
+          <article class="book-card reveal" data-book-id="ruqa" data-book-name="খত্বে রুক'আ (خط الرقعة) সুন্দর করার কলা-কৌশল" data-book-short="খত্বে রুক'আ" data-book-price="100">
+            <div class="book-cover-wrap">
+              <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_ruqa.webp" data-caption="খত্বে রুক'আ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+                <img src="/assets/books/book_ruqa_thumb.webp" alt="খত্বে রুক'আ আরবি হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
+                <span class="book-price-tag">১০০৳</span>
+              </button>
+              <button type="button" class="book-cancel-badge" aria-label="খত্বে রুক'আ বাতিল করুন">× বাতিল</button>
+            </div>
             <div class="book-body">
               <h3 class="book-title">খত্বে রুক'আ (আরবি)</h3>
               <p class="book-sub">দ্রুত ও নান্দনিক আরবি রুক'আ লিপি আয়ত্ত করার সহজ বই।</p>
-              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+              <button type="button" class="book-select-btn" aria-pressed="false">+ অর্ডার করুন (১০০৳)</button>
             </div>
           </article>
 
-          <article class="book-card selected reveal" data-book-id="urdu" data-book-name="খত্বে উর্দূ (خط اردو) সুন্দর করার কলা-কৌশল" data-book-price="100">
-            <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_urdu.webp" data-caption="খত্বে উর্দূ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
-              <img src="/assets/books/book_urdu_thumb.webp" alt="খত্বে উর্দূ হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
-              <span class="book-price-tag">১০০৳</span>
-            </button>
+          <article class="book-card reveal" data-book-id="urdu" data-book-name="খত্বে উর্দূ (خط اردو) সুন্দর করার কলা-কৌশল" data-book-short="খত্বে উর্দূ" data-book-price="100">
+            <div class="book-cover-wrap">
+              <button type="button" class="book-cover-btn" data-zoom="/assets/books/book_urdu.webp" data-caption="খত্বে উর্দূ সুন্দর করার কলা-কৌশল — মাওলানা ইব্রাহীম বিন দেলোয়ার">
+                <img src="/assets/books/book_urdu_thumb.webp" alt="খত্বে উর্দূ হস্তলিপি বই" loading="lazy" width="400" height="518" decoding="async" />
+                <span class="book-price-tag">১০০৳</span>
+              </button>
+              <button type="button" class="book-cancel-badge" aria-label="খত্বে উর্দূ বাতিল করুন">× বাতিল</button>
+            </div>
             <div class="book-body">
               <h3 class="book-title">খত্বে উর্দূ</h3>
               <p class="book-sub">উর্দু বর্ণমালা ও সুন্দর হস্তলিপি সহজে শেখার অনুশীলন বই।</p>
-              <button type="button" class="book-select-btn" aria-pressed="true">✓ নির্বাচিত (১০০৳)</button>
+              <button type="button" class="book-select-btn" aria-pressed="false">+ অর্ডার করুন (১০০৳)</button>
             </div>
           </article>
 
           <!-- 6th Card: Highlighted Full 5-Book Combo Package (Makes grid symmetric on Mobile, Tablet & PC!) -->
-          <article class="book-combo-card reveal">
+          <article class="book-combo-card reveal" id="bookComboCard">
             <div class="book-combo-top">
               <span class="combo-badge">সেরা অফার • ১০০৳ সাশ্রয়</span>
               <div class="combo-mini-fan" aria-hidden="true">
@@ -682,79 +697,85 @@
                 <span class="combo-new-price">৪০০৳</span>
               </div>
               <button type="button" class="btn-primary combo-card-btn" id="selectAllBooksBtn">
-                ফুল প্যাকেজ বেছে নিন
+                ফুল প্যাকেজ অর্ডার (৪০০৳)
               </button>
             </div>
           </article>
         </div>
 
-        <!-- Book Order Form Card -->
-        <div class="book-order-card reveal" id="bookOrderBox">
-          <div class="book-order-head">
-            <div>
-              <h3 class="book-order-title">বই অর্ডার ফরম (ক্যাশ অন ডেলিভারি)</h3>
-              <p class="book-order-sub">উপর থেকে আপনার পছন্দের বই বেছে নিন (প্রতিটি ১০০৳, আর সব ৫টি একসাথে ৪০০৳)। অর্ডার কনফার্মের পর কুরিয়ারে বাসায় পাঠানো হবে।</p>
+        <!-- Book Order Form Card (Opens instantly as popup modal on book click, also inline here) -->
+        <div class="form-modal-shell" id="bookOrderModalShell">
+          <div class="book-order-card" id="bookOrderBox">
+            <div class="form-modal-topbar">
+              <span class="form-modal-title">বই অর্ডার ফরম (ক্যাশ অন ডেলিভারি)</span>
+              <button type="button" class="form-modal-close" data-close-form-modal="bookOrderModalShell" aria-label="বই অর্ডার ফরম বন্ধ করুন">× বন্ধ</button>
             </div>
-            <div class="book-quick-actions">
-              <button type="button" class="book-chip-btn" id="bookPickAllBtn">সব ৫টি (৪০০৳)</button>
-              <button type="button" class="book-chip-btn ghost" id="bookClearAllBtn">আলাদা বেছে নিন</button>
-            </div>
-          </div>
-
-          <div class="book-summary-bar" id="bookOrderSummaryBar" aria-live="polite">
-            <div class="book-summary-left">
-              <strong id="bookSelectedLabel">নির্বাচিত: ৫টি বইয়ের ফুল প্যাকেজ (১০০৳ সাশ্রয়!)</strong>
-              <div class="book-selected-chips" id="bookSelectedChips"></div>
-            </div>
-            <div class="book-summary-total">
-              <span class="book-total-lbl">মোট মূল্য</span>
-              <strong class="book-total-num" id="bookTotalPrice">৪০০ টাকা</strong>
-            </div>
-          </div>
-
-          <form id="bookOrderForm" class="book-order-form" novalidate>
-            <div class="book-form-grid">
-              <div class="form-group">
-                <label for="bookCustomerName" class="form-label">আপনার নাম <span class="req">*</span></label>
-                <input type="text" id="bookCustomerName" name="customerName" class="form-input" placeholder="পূর্ণ নাম লিখুন" required autocomplete="name" />
-                <div class="field-error" id="err-bookCustomerName" role="alert"></div>
+            <div class="book-order-head">
+              <div>
+                <h3 class="book-order-title">বই অর্ডার ফরম (ক্যাশ অন ডেলিভারি)</h3>
+                <p class="book-order-sub">বইয়ের নামে ক্লিক করে যোগ বা বাতিল (×) করুন — প্রতিটি ১০০৳, আর সব ৫টি একসাথে মাত্র ৪০০৳।</p>
               </div>
-
-              <div class="form-group">
-                <label for="bookPhone" class="form-label">মোবাইল নম্বর <span class="req">*</span></label>
-                <input type="tel" id="bookPhone" name="phone" class="form-input" placeholder="০১XXXXXXXXX" required autocomplete="tel" />
-                <div class="field-error" id="err-bookPhone" role="alert"></div>
-              </div>
-
-              <div class="form-group book-col-full">
-                <label for="bookAddress" class="form-label">পূর্ণ ডেলিভারি ঠিকানা <span class="req">*</span></label>
-                <input type="text" id="bookAddress" name="address" class="form-input" placeholder="বাসা/গ্রাম, রোড, থানা, জেলা লিখুন" required autocomplete="street-address" />
-                <div class="field-error" id="err-bookAddress" role="alert"></div>
-              </div>
-
-              <div class="form-group book-col-full">
-                <label for="bookNote" class="form-label">অতিরিক্ত নোট (ঐচ্ছিক)</label>
-                <input type="text" id="bookNote" name="note" class="form-input" placeholder="যেমন: ২ সেট লাগবে বা নির্দিষ্ট সময় কল করবেন" />
-                <div class="field-error" id="err-bookItems" role="alert"></div>
+              <div class="book-quick-actions">
+                <button type="button" class="book-chip-btn" id="bookPickAllBtn">সব ৫টি (৪০০৳)</button>
+                <button type="button" class="book-chip-btn danger-ghost" id="bookClearAllBtn">× সব বাতিল</button>
               </div>
             </div>
 
-            <button type="submit" class="btn-primary book-submit-btn" id="bookOrderSubmitBtn">
-              বই অর্ডার কনফার্ম করুন (৪০০ টাকা)
-            </button>
-          </form>
+            <div class="book-summary-bar" id="bookOrderSummaryBar" aria-live="polite">
+              <div class="book-summary-left">
+                <strong id="bookSelectedLabel">উপর থেকে বা নিচের বইয়ের নামে ক্লিক করে বই বেছে নিন</strong>
+                <div class="book-selected-chips" id="bookSelectedChips"></div>
+              </div>
+              <div class="book-summary-total">
+                <span class="book-total-lbl">মোট মূল্য</span>
+                <strong class="book-total-num" id="bookTotalPrice">০ টাকা</strong>
+              </div>
+            </div>
 
-          <div class="enroll-success" id="bookOrderSuccess" hidden>
-            <div class="success-badge">অর্ডার গৃহীত হয়েছে ✓</div>
-            <h4 style="margin: 8px 0 4px; color: var(--g850); font-size: 1.2rem;">জাযাকাল্লাহু খাইরান! আপনার বই অর্ডার সফলভাবে জমা হয়েছে।</h4>
-            <p class="text-muted" style="margin: 0 0 12px; font-size: 0.92rem;">আমাদের টিম শীঘ্রই কল করে অর্ডারটি কনফার্ম করে কুরিয়ারে পাঠিয়ে দেবে।</p>
-            <div class="receipt-id" id="bookReceiptId"></div>
-            <div class="receipt-summary" id="bookReceiptSummary"></div>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px;">
-              <a href="#" id="bookReceiptWaBtn" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">
-                WhatsApp-এ দ্রুত কনফার্ম করুন
-              </a>
-              <button type="button" class="book-chip-btn ghost" id="resetBookOrderBtn">আরেকটি অর্ডার করুন</button>
+            <form id="bookOrderForm" class="book-order-form" novalidate>
+              <div class="book-form-grid">
+                <div class="form-group">
+                  <label for="bookCustomerName" class="form-label">আপনার নাম <span class="req">*</span></label>
+                  <input type="text" id="bookCustomerName" name="customerName" class="form-input" placeholder="পূর্ণ নাম লিখুন" required autocomplete="name" />
+                  <div class="field-error" id="err-bookCustomerName" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookPhone" class="form-label">মোবাইল নম্বর <span class="req">*</span></label>
+                  <input type="tel" id="bookPhone" name="phone" class="form-input" placeholder="০১XXXXXXXXX" required autocomplete="tel" />
+                  <div class="field-error" id="err-bookPhone" role="alert"></div>
+                </div>
+
+                <div class="form-group book-col-full">
+                  <label for="bookAddress" class="form-label">পূর্ণ ডেলিভারি ঠিকানা <span class="req">*</span></label>
+                  <input type="text" id="bookAddress" name="address" class="form-input" placeholder="বাসা/গ্রাম, রোড, থানা, জেলা লিখুন" required autocomplete="street-address" />
+                  <div class="field-error" id="err-bookAddress" role="alert"></div>
+                </div>
+
+                <div class="form-group book-col-full">
+                  <label for="bookNote" class="form-label">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+                  <input type="text" id="bookNote" name="note" class="form-input" placeholder="যেমন: ২ সেট লাগবে বা নির্দিষ্ট সময় কল করবেন" />
+                  <div class="field-error" id="err-bookItems" role="alert"></div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary book-submit-btn" id="bookOrderSubmitBtn">
+                বই নির্বাচন করে অর্ডার কনফার্ম করুন
+              </button>
+            </form>
+
+            <div class="enroll-success" id="bookOrderSuccess" hidden>
+              <div class="success-badge">অর্ডার গৃহীত হয়েছে ✓</div>
+              <h4 style="margin: 8px 0 4px; color: var(--g850); font-size: 1.2rem;">জাযাকাল্লাহু খাইরান! আপনার বই অর্ডার সফলভাবে জমা হয়েছে।</h4>
+              <p class="text-muted" style="margin: 0 0 12px; font-size: 0.92rem;">আমাদের টিম শীঘ্রই কল করে অর্ডারটি কনফার্ম করে কুরিয়ারে পাঠিয়ে দেবে।</p>
+              <div class="receipt-id" id="bookReceiptId"></div>
+              <div class="receipt-summary" id="bookReceiptSummary"></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px;">
+                <a href="#" id="bookReceiptWaBtn" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">
+                  WhatsApp-এ দ্রুত কনফার্ম করুন
+                </a>
+                <button type="button" class="book-chip-btn ghost" id="resetBookOrderBtn">আরেকটি অর্ডার করুন</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1127,118 +1148,124 @@
           </div>
         </div>
 
-        <div class="enroll-card reveal">
-          <div class="enroll-price-top">
-            <div style="font-weight: 700; font-size: 0.96rem;">পুরো প্যাকেজ মূল্য মাত্র</div>
-            <div class="enroll-price-val">১,৫৫০ টাকা</div>
-            <div class="text-muted" style="font-size: 0.88rem; font-weight: 700;">(ক্যাশ অন ডেলিভারি — বই হাতে পেয়ে পেমেন্ট)</div>
-          </div>
-
-          <div class="enroll-steps">
-            <div class="enroll-step-pill">
-              <span class="step-circle">১</span>
-              <span>ভর্তি কনফার্ম করার পর আপনার ঠিকানায় বইগুলো পাঠাবো।</span>
+        <div class="form-modal-shell" id="enrollModalShell">
+          <div class="enroll-card" id="enrollCard">
+            <div class="form-modal-topbar">
+              <span class="form-modal-title">কোর্স ভর্তি ফরম — ১,৫৫০ টাকা</span>
+              <button type="button" class="form-modal-close" data-close-form-modal="enrollModalShell" aria-label="ভর্তি ফরম বন্ধ করুন">× বন্ধ</button>
             </div>
-            <div class="enroll-step-pill">
-              <span class="step-circle">২</span>
-              <span>বইগুলো হাতে পাওয়ার ২ দিন পর আপনার বাচ্চার ক্লাস শুরু হয়ে যাবে।</span>
+            <div class="enroll-price-top">
+              <div style="font-weight: 700; font-size: 0.96rem;">পুরো প্যাকেজ মূল্য মাত্র</div>
+              <div class="enroll-price-val">১,৫৫০ টাকা</div>
+              <div class="text-muted" style="font-size: 0.88rem; font-weight: 700;">(ক্যাশ অন ডেলিভারি — বই হাতে পেয়ে পেমেন্ট)</div>
             </div>
-          </div>
 
-          <div class="form-heading-wrap">
-            <div class="pill-green" style="padding: 7px 26px;">ভর্তি ফরম</div>
-            <p style="margin: 8px 0 0; font-weight: 700; font-size: 0.92rem;">তথ্য দিন – আমাদের টিম কল করে আপনার ভর্তি কনফার্ম করবে।</p>
-          </div>
-
-          <form id="enrollForm" novalidate>
-            <div class="field-group">
-              <label for="guardianName" class="sr-only">অভিভাবকের নাম</label>
-              <div class="field-wrap">
-                <span class="field-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </span>
-                <input id="guardianName" name="guardianName" type="text" class="form-input" placeholder="অভিভাবকের নাম" autocomplete="name" />
+            <div class="enroll-steps">
+              <div class="enroll-step-pill">
+                <span class="step-circle">১</span>
+                <span>ভর্তি কনফার্ম করার পর আপনার ঠিকানায় বইগুলো পাঠাবো।</span>
               </div>
-              <div class="field-error" id="err-guardianName" role="alert"></div>
-            </div>
-
-            <div class="field-group">
-              <label for="phone" class="sr-only">মোবাইল নম্বর</label>
-              <div class="field-wrap">
-                <span class="field-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </span>
-                <input id="phone" name="phone" type="tel" class="form-input" placeholder="মোবাইল নম্বর (০১XXXXXXXXX)" autocomplete="tel" />
-              </div>
-              <div class="field-error" id="err-phone" role="alert"></div>
-            </div>
-
-            <div class="field-group">
-              <label for="address" class="sr-only">ঠিকানা</label>
-              <div class="field-wrap textarea-wrap">
-                <span class="field-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </span>
-                <textarea id="address" name="address" class="form-input" placeholder="ঠিকানা (বাসা/রোড, এলাকা, জেলা)"></textarea>
-              </div>
-              <div class="field-error" id="err-address" role="alert"></div>
-            </div>
-
-            <div class="field-group">
-              <label for="studentClass" class="sr-only">আপনার সন্তান কোন শ্রেণিতে পড়ে?</label>
-              <div class="field-wrap">
-                <span class="field-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                </span>
-                <input id="studentClass" name="studentClass" type="text" list="classSuggestions" class="form-input" placeholder="আপনার সন্তান কোন শ্রেণিতে পড়ে?" />
-                <datalist id="classSuggestions">
-                  <option value="১ম শ্রেণি"></option>
-                  <option value="২য় শ্রেণি"></option>
-                  <option value="৩য় শ্রেণি"></option>
-                  <option value="৪র্থ শ্রেণি"></option>
-                  <option value="৫ম শ্রেণি"></option>
-                  <option value="৬ষ্ঠ শ্রেণি"></option>
-                  <option value="৭ম শ্রেণি"></option>
-                  <option value="৮ম শ্রেণি"></option>
-                  <option value="৯ম শ্রেণি"></option>
-                  <option value="১০ম শ্রেণি / SSC"></option>
-                  <option value="কলেজ / অন্যান্য"></option>
-                </datalist>
-              </div>
-              <div class="field-error" id="err-studentClass" role="alert"></div>
-            </div>
-
-            <div class="field-group">
-              <label for="batch" class="sr-only">পছন্দের ব্যাচ</label>
-              <div class="field-wrap">
-                <span class="field-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                </span>
-                <select id="batch" name="batch" class="form-input">
-                  <option value="ব্যাচ-২: নিবিড় (সপ্তাহে ৬ দিন — ২৫ ক্লাস)">ব্যাচ-২: নিবিড় (সপ্তাহে ৬ দিন — ২৫ ক্লাস)</option>
-                  <option value="ব্যাচ-১: সাপ্তাহিক (শুক্র ও শনি — ১২ ক্লাস)">ব্যাচ-১: সাপ্তাহিক (শুক্র ও শনি — ১২ ক্লাস)</option>
-                  <option value="আগে ১টি ফ্রি ডেমো ক্লাস করতে চাই">আগে ১টি ফ্রি ডেমো ক্লাস করতে চাই</option>
-                </select>
+              <div class="enroll-step-pill">
+                <span class="step-circle">২</span>
+                <span>বইগুলো হাতে পাওয়ার ২ দিন পর আপনার বাচ্চার ক্লাস শুরু হয়ে যাবে।</span>
               </div>
             </div>
 
-            <button type="submit" class="btn-primary submit-btn" id="enrollSubmitBtn">
-              <span>ক্লিক করে ভর্তি কনফার্ম করুন।</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-            <p class="form-cod-note">কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই — সম্পূর্ণ ক্যাশ অন ডেলিভারি।</p>
-          </form>
-
-          <div class="enroll-success-box" id="enrollSuccess" hidden role="status" aria-live="polite">
-            <div class="success-check" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="form-heading-wrap">
+              <div class="pill-green" style="padding: 7px 26px;">ভর্তি ফরম</div>
+              <p style="margin: 8px 0 0; font-weight: 700; font-size: 0.92rem;">তথ্য দিন – আমাদের টিম কল করে আপনার ভর্তি কনফার্ম করবে।</p>
             </div>
-            <h3 style="margin: 0; font-size: 1.28rem; font-weight: 700; color: var(--g800);">আলহামদুলিল্লাহ! ভর্তি আবেদন গৃহীত হয়েছে</h3>
-            <div class="reg-id-chip" id="receiptId">AMH-2026-0000</div>
-            <p class="text-muted" style="margin: 0 0 12px; font-size: 0.9rem;">আমাদের টিম শীঘ্রই কল করে আপনার অর্ডার ও বই ডেলিভারি নিশ্চিত করবে। দ্রুত কনফার্মেশনের জন্য নিচে WhatsApp বাটনে ক্লিক করুন:</p>
-            <div class="receipt-summary" id="receiptSummary"></div>
-            <a href="#" id="receiptWaBtn" target="_blank" rel="noopener noreferrer" class="wa-confirm-btn">WhatsApp-এ দ্রুত কনফার্ম করুন</a>
-            <button type="button" class="reset-enroll-btn" id="resetEnrollBtn">আরেকজন শিক্ষার্থীর ভর্তি করুন</button>
+
+            <form id="enrollForm" novalidate>
+              <div class="field-group">
+                <label for="guardianName" class="sr-only">অভিভাবকের নাম</label>
+                <div class="field-wrap">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <input id="guardianName" name="guardianName" type="text" class="form-input" placeholder="অভিভাবকের নাম" autocomplete="name" />
+                </div>
+                <div class="field-error" id="err-guardianName" role="alert"></div>
+              </div>
+
+              <div class="field-group">
+                <label for="phone" class="sr-only">মোবাইল নম্বর</label>
+                <div class="field-wrap">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <input id="phone" name="phone" type="tel" class="form-input" placeholder="মোবাইল নম্বর (০১XXXXXXXXX)" autocomplete="tel" />
+                </div>
+                <div class="field-error" id="err-phone" role="alert"></div>
+              </div>
+
+              <div class="field-group">
+                <label for="address" class="sr-only">ঠিকানা</label>
+                <div class="field-wrap textarea-wrap">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <textarea id="address" name="address" class="form-input" placeholder="ঠিকানা (বাসা/রোড, এলাকা, জেলা)"></textarea>
+                </div>
+                <div class="field-error" id="err-address" role="alert"></div>
+              </div>
+
+              <div class="field-group">
+                <label for="studentClass" class="sr-only">আপনার সন্তান কোন শ্রেণিতে পড়ে?</label>
+                <div class="field-wrap">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  </span>
+                  <input id="studentClass" name="studentClass" type="text" list="classSuggestions" class="form-input" placeholder="আপনার সন্তান কোন শ্রেণিতে পড়ে?" />
+                  <datalist id="classSuggestions">
+                    <option value="১ম শ্রেণি"></option>
+                    <option value="২য় শ্রেণি"></option>
+                    <option value="৩য় শ্রেণি"></option>
+                    <option value="৪র্থ শ্রেণি"></option>
+                    <option value="৫ম শ্রেণি"></option>
+                    <option value="৬ষ্ঠ শ্রেণি"></option>
+                    <option value="৭ম শ্রেণি"></option>
+                    <option value="৮ম শ্রেণি"></option>
+                    <option value="৯ম শ্রেণি"></option>
+                    <option value="১০ম শ্রেণি / SSC"></option>
+                    <option value="কলেজ / অন্যান্য"></option>
+                  </datalist>
+                </div>
+                <div class="field-error" id="err-studentClass" role="alert"></div>
+              </div>
+
+              <div class="field-group">
+                <label for="batch" class="sr-only">পছন্দের ব্যাচ</label>
+                <div class="field-wrap">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                  <select id="batch" name="batch" class="form-input">
+                    <option value="ব্যাচ-২: নিবিড় (সপ্তাহে ৬ দিন — ২৫ ক্লাস)">ব্যাচ-২: নিবিড় (সপ্তাহে ৬ দিন — ২৫ ক্লাস)</option>
+                    <option value="ব্যাচ-১: সাপ্তাহিক (শুক্র ও শনি — ১২ ক্লাস)">ব্যাচ-১: সাপ্তাহিক (শুক্র ও শনি — ১২ ক্লাস)</option>
+                    <option value="আগে ১টি ফ্রি ডেমো ক্লাস করতে চাই">আগে ১টি ফ্রি ডেমো ক্লাস করতে চাই</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary submit-btn" id="enrollSubmitBtn">
+                <span>ক্লিক করে ভর্তি কনফার্ম করুন।</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <p class="form-cod-note">কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই — সম্পূর্ণ ক্যাশ অন ডেলিভারি।</p>
+            </form>
+
+            <div class="enroll-success-box" id="enrollSuccess" hidden role="status" aria-live="polite">
+              <div class="success-check" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 style="margin: 0; font-size: 1.28rem; font-weight: 700; color: var(--g800);">আলহামদুলিল্লাহ! ভর্তি আবেদন গৃহীত হয়েছে</h3>
+              <div class="reg-id-chip" id="receiptId">AMH-2026-0000</div>
+              <p class="text-muted" style="margin: 0 0 12px; font-size: 0.9rem;">আমাদের টিম শীঘ্রই কল করে আপনার অর্ডার ও বই ডেলিভারি নিশ্চিত করবে। দ্রুত কনফার্মেশনের জন্য নিচে WhatsApp বাটনে ক্লিক করুন:</p>
+              <div class="receipt-summary" id="receiptSummary"></div>
+              <a href="#" id="receiptWaBtn" target="_blank" rel="noopener noreferrer" class="wa-confirm-btn">WhatsApp-এ দ্রুত কনফার্ম করুন</a>
+              <button type="button" class="reset-enroll-btn" id="resetEnrollBtn">আরেকজন শিক্ষার্থীর ভর্তি করুন</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1415,6 +1442,17 @@
     </div>
   </footer>
 
+  <!-- Floating Selected Books Bar (visible when >=1 book selected & modal closed) -->
+  <div class="book-cart-float" id="bookCartFloat" hidden role="region" aria-label="নির্বাচিত বই অর্ডার বার">
+    <div class="book-cart-float-info">
+      <strong id="bookCartFloatText">১টি বই নির্বাচিত • ১০০ টাকা</strong>
+    </div>
+    <div class="book-cart-float-actions">
+      <button type="button" class="book-cart-clear-btn" id="bookCartFloatClearBtn">× বাতিল</button>
+      <button type="button" class="book-cart-open-btn" id="bookCartFloatOpenBtn">অর্ডার ফরম →</button>
+    </div>
+  </div>
+
   <!-- Sticky Bottom Capsule CTA Bar -->
   <div class="sticky-cta-bar" id="stickyCtaBar" role="region" aria-label="দ্রুত ভর্তি বার">
     <span class="sticky-cta-text">
@@ -1472,6 +1510,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=7" defer></script>
+  <script src="/app.js?v=8" defer></script>
 </body>
 </html>
