@@ -92,7 +92,7 @@
 
   let activeVideo = {
     embed: videoTabs[0]?.dataset.videoEmbed || '',
-    poster: videoTabs[0]?.dataset.videoPoster || '/assets/fb/reel_main_thumb.webp',
+    poster: videoTabs[0]?.dataset.videoPoster || '/assets/fb/reel_main.webp',
     url: videoTabs[0]?.dataset.videoUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/',
     quote: videoTabs[0]?.dataset.videoQuote || '',
   };
@@ -160,7 +160,7 @@
       tab.setAttribute('aria-selected', 'true');
       activeVideo = {
         embed: tab.dataset.videoEmbed || '',
-        poster: tab.dataset.videoPoster || '/assets/fb/reel_main_thumb.webp',
+        poster: tab.dataset.videoPoster || '/assets/fb/reel_main.webp',
         url: tab.dataset.videoUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/',
         quote: tab.dataset.videoQuote || '',
       };
@@ -539,8 +539,9 @@
     if (e.key === 'Escape' && activeReelCard) stopInlineReel();
   });
 
-  // Stop inline reel automatically if user scrolls far away from the section
-  if (reelMarqueeWrap && 'IntersectionObserver' in window) {
+  // Stop inline reel automatically if user scrolls far away from the reviews section
+  const reviewsObserverTarget = reelMarqueeWrap || document.getElementById('reviewsGrid');
+  if (reviewsObserverTarget && 'IntersectionObserver' in window) {
     new IntersectionObserver(
       (entries) => {
         if (!entries[0]?.isIntersecting && activeReelCard) {
@@ -548,8 +549,46 @@
         }
       },
       { threshold: 0 }
-    ).observe(reelMarqueeWrap);
+    ).observe(reviewsObserverTarget);
   }
+
+  /* Category Filters for Video Reviews (#reviewFilterTabs) & Photo Gallery (#galleryFilterTabs) */
+  const reviewFilterBtns = document.querySelectorAll('#reviewFilterTabs [data-review-filter]');
+  const reviewCards = document.querySelectorAll('#reviewsGrid .reel-card');
+  reviewFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-review-filter') || 'all';
+      stopInlineReel();
+      reviewFilterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      reviewCards.forEach((card) => {
+        const show = cat === 'all' || card.getAttribute('data-review-cat') === cat;
+        card.hidden = !show;
+        if (show) card.classList.add('is-visible');
+      });
+    });
+  });
+
+  const galleryFilterBtns = document.querySelectorAll('#galleryFilterTabs [data-gallery-filter]');
+  const galleryTiles = document.querySelectorAll('#galleryGrid .gallery-tile');
+  galleryFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-gallery-filter') || 'all';
+      galleryFilterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      galleryTiles.forEach((tile) => {
+        const show = cat === 'all' || tile.getAttribute('data-gallery-cat') === cat;
+        tile.hidden = !show;
+        if (show) tile.classList.add('is-visible');
+      });
+    });
+  });
 
   document.querySelectorAll('[data-zoom]').forEach((btn) => {
     btn.addEventListener('click', () => {
