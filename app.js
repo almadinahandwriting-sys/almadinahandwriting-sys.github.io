@@ -655,24 +655,24 @@
 
   /* ========================================================================
      10. 4-Service Adaptive Enrollment Form + Validation + Sheet & Gmail Sync
-         Services: online (1,550 BDT), residential / non_residential / home_tutor (আলোচনা সাপেক্ষে)
+         Services: online (1,000 BDT), residential / non_residential / home_tutor (আলোচনা সাপেক্ষে)
      ======================================================================== */
   const SERVICE_CONFIGS = {
     online: {
       idPrefix: 'AMH-ONL',
       tag: '[অনলাইন]',
       title: 'অনলাইন প্রশিক্ষণ (মাসে ২৪ দিন)',
-      modalTitle: 'অনলাইন প্রশিক্ষণ (মাসে ২৪ দিন) — ১,৫৫০ টাকা',
-      fee: '১,৫৫০ টাকা (ক্যাশ অন ডেলিভারি)',
-      feeShort: '১,৫৫০ টাকা',
+      modalTitle: 'অনলাইন প্রশিক্ষণ (মাসে ২৪ দিন) — ১,০০০ টাকা',
+      fee: '১,০০০ টাকা (ক্যাশ অন ডেলিভারি)',
+      feeShort: '১,০০০ টাকা',
       negotiable: false,
       priceLabel: 'অনলাইন কোর্স প্যাকেজ মূল্য',
-      priceVal: '১,৫৫০ টাকা',
+      priceVal: '১,০০০ টাকা',
       priceSub: '(মাসে ২৪ দিন Zoom সরাসরি অনলাইন ক্লাস • ক্যাশ অন ডেলিভারি)',
       namePlaceholder: 'শিক্ষার্থী বা অভিভাবকের নাম',
       classPlaceholder: 'শিক্ষার্থীর বয়স / শ্রেণি (সকলের জন্য উন্মুক্ত)',
       addressPlaceholder: 'ঠিকানা (বাসা/রোড, এলাকা, জেলা)',
-      submitLabel: 'অনলাইন প্রশিক্ষণে আবেদন কনফার্ম করুন (১,৫৫০৳)',
+      submitLabel: 'অনলাইন প্রশিক্ষণে আবেদন কনফার্ম করুন (১,০০০৳)',
       note: 'কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই — আবেদন জমা দিলে আমাদের টিম কল করে নিশ্চিত করবে।',
       batches: [
         'অনলাইন নিয়মিত ব্যাচ (মাসে ২৪ দিন — Zoom লাইভ ক্লাস)',

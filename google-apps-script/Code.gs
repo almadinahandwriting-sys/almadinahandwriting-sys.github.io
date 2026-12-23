@@ -148,7 +148,7 @@ function doPost(e) {
         data.studentClass || '',
         data.batch || '',
         data.address || '',
-        data.fee || '১,৫৫০ টাকা (ক্যাশ অন ডেলিভারি)',
+        data.fee || '১,০০০ টাকা (ক্যাশ অন ডেলিভারি)',
         data.status || 'নতুন',
       ]);
 
@@ -164,7 +164,7 @@ function doPost(e) {
           ['শ্রেণি', data.studentClass],
           ['ব্যাচ', data.batch],
           ['ঠিকানা', data.address],
-          ['কোর্স ফি', data.fee || '১,৫৫০ টাকা (ক্যাশ অন ডেলিভারি)'],
+          ['কোর্স ফি', data.fee || '১,০০০ টাকা (ক্যাশ অন ডেলিভারি)'],
           ['স্ট্যাটাস', data.status || 'নতুন'],
         ],
         phone: data.phone,
