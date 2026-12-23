@@ -697,8 +697,64 @@
   const enrollPriceSubEl = document.getElementById('enrollPriceSub');
   const enrollFeeBadgeEl = document.getElementById('enrollServiceFeeBadge');
   const enrollFormNoteEl = document.getElementById('enrollFormNote');
+  const dateRangeGroupEl = document.getElementById('serviceDateRangeGroup');
+  const startDateInput = document.getElementById('serviceStartDate');
+  const endDateInput = document.getElementById('serviceEndDate');
+  const dateDurationEl = document.getElementById('serviceDateDuration');
 
   let activeServiceKey = 'online';
+
+  function enDigitsToBn(val) {
+    const bn = '০১২৩৪৫৬৭৮৯';
+    return String(val).replace(/\d/g, (d) => bn[Number(d)]);
+  }
+
+  function formatDateBD(isoYmd) {
+    if (!isoYmd || !/^\d{4}-\d{2}-\d{2}$/.test(isoYmd)) return '';
+    const [y, m, d] = isoYmd.split('-');
+    return `${enDigitsToBn(d)}/${enDigitsToBn(m)}/${enDigitsToBn(y)}`;
+  }
+
+  function calcDateRangeSummary() {
+    const s = startDateInput?.value || '';
+    const e = endDateInput?.value || '';
+    if (!s || !e) return { valid: false, days: 0, text: '' };
+    const sd = new Date(`${s}T00:00:00`);
+    const ed = new Date(`${e}T00:00:00`);
+    const diffDays = Math.round((ed - sd) / 86400000) + 1;
+    if (!Number.isFinite(diffDays) || diffDays < 1) {
+      return { valid: false, days: diffDays, text: '' };
+    }
+    const text = `${formatDateBD(s)} → ${formatDateBD(e)} (${enDigitsToBn(diffDays)} দিন)`;
+    return { valid: true, days: diffDays, text };
+  }
+
+  function updateDateDurationUI() {
+    if (!dateDurationEl) return;
+    if (startDateInput?.value && endDateInput) {
+      endDateInput.min = startDateInput.value;
+    }
+    const info = calcDateRangeSummary();
+    if (info.valid) {
+      dateDurationEl.hidden = false;
+      dateDurationEl.textContent = `মোট মেয়াদ: ${enDigitsToBn(info.days)} দিন`;
+      setFieldError('serviceDateRange', '');
+    } else {
+      dateDurationEl.hidden = true;
+      dateDurationEl.textContent = '';
+    }
+  }
+
+  // Set sensible minimum date (today in local timezone)
+  const todayIso = new Date().toISOString().slice(0, 10);
+  if (startDateInput) startDateInput.min = todayIso;
+  if (endDateInput) endDateInput.min = todayIso;
+  startDateInput?.addEventListener('change', updateDateDurationUI);
+  endDateInput?.addEventListener('change', updateDateDurationUI);
+
+  function serviceRequiresDateRange(key) {
+    return key === 'residential' || key === 'home_tutor';
+  }
 
   function setActiveService(key, preferredBatch) {
     const cfg = SERVICE_CONFIGS[key] || SERVICE_CONFIGS.online;
@@ -720,6 +776,12 @@
     if (enrollFeeBadgeEl) {
       enrollFeeBadgeEl.classList.toggle('is-negotiable', cfg.negotiable);
       enrollFeeBadgeEl.innerHTML = `<span>নির্বাচিত: <strong>${cfg.title}</strong></span><span class="service-fee-pill-val">${cfg.feeShort}</span>`;
+    }
+
+    const showDates = serviceRequiresDateRange(activeServiceKey);
+    if (dateRangeGroupEl) {
+      dateRangeGroupEl.hidden = !showDates;
+      if (!showDates) setFieldError('serviceDateRange', '');
     }
 
     const nameEl = document.getElementById('guardianName');
@@ -777,7 +839,8 @@
     });
   });
 
-  setActiveService('online');
+  const defaultServiceKey = document.body?.dataset?.defaultService || 'online';
+  setActiveService(defaultServiceKey);
 
   function bnToEn(str) {
     const bn = '০১২৩৪৫৬৭৮৯';
@@ -818,9 +881,10 @@
         ['মোবাইল নম্বর', record.phone],
         ['শ্রেণি / শিক্ষার্থী', record.studentClass],
         ['ব্যাচ / বিবরণ', record.batchDisplay || record.batch],
-        ['ঠিকানা', record.address],
-        ['ফি / মূল্য', record.fee || 'আলোচনা সাপেক্ষে'],
       ];
+      if (record.dateRangeText) rows.push(['নির্ধারিত তারিখ', record.dateRangeText]);
+      rows.push(['ঠিকানা', record.address]);
+      rows.push(['ফি / মূল্য', record.fee || 'আলোচনা সাপেক্ষে']);
       rows.forEach(([k, v]) => {
         const div = document.createElement('div');
         const strong = document.createElement('strong');
@@ -849,7 +913,8 @@
     const address = (document.getElementById('address')?.value || '').trim();
     const studentClass = (document.getElementById('studentClass')?.value || '').trim();
     const rawBatch = document.getElementById('batch')?.value || cfg.batches[0];
-    const taggedBatch = `${cfg.tag} ${rawBatch}`;
+    const needsDates = serviceRequiresDateRange(activeServiceKey);
+    const dateInfo = needsDates ? calcDateRangeSummary() : { valid: true, text: '' };
 
     let hasError = false;
     if (guardianName.length < 2) {
@@ -872,11 +937,27 @@
       hasError = true;
     } else setFieldError('studentClass', '');
 
+    if (needsDates) {
+      if (!startDateInput?.value || !endDateInput?.value) {
+        setFieldError('serviceDateRange', 'শুরুর তারিখ ও শেষের তারিখ নির্বাচন করুন');
+        hasError = true;
+      } else if (!dateInfo.valid) {
+        setFieldError('serviceDateRange', 'শেষের তারিখ অবশ্যই শুরুর তারিখের সমান বা পরের হতে হবে');
+        hasError = true;
+      } else {
+        setFieldError('serviceDateRange', '');
+      }
+    }
+
     if (hasError) {
-      const firstInvalid = enrollForm.querySelector('[aria-invalid="true"]');
+      const firstInvalid = enrollForm.querySelector('[aria-invalid="true"]') || (needsDates && !dateInfo.valid ? startDateInput : null);
       firstInvalid?.focus();
       return;
     }
+
+    const taggedBatch = dateInfo.text
+      ? `${cfg.tag} ${rawBatch} | তারিখ: ${dateInfo.text}`
+      : `${cfg.tag} ${rawBatch}`;
 
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -926,6 +1007,7 @@
       studentClass,
       batch: taggedBatch,
       batchDisplay: rawBatch,
+      dateRangeText: dateInfo.text,
       fee: cfg.fee,
       status: 'নতুন',
       createdAt: new Date().toISOString(),
@@ -946,6 +1028,7 @@
       `মোবাইল: ${phone}\n` +
       `শ্রেণি/শিক্ষার্থী: ${studentClass}\n` +
       `ব্যাচ/ধরন: ${rawBatch}\n` +
+      (dateInfo.text ? `সম্ভাব্য তারিখ: ${dateInfo.text}\n` : '') +
       `ফি: ${cfg.fee}\n` +
       `ঠিকানা: ${address}`;
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;

@@ -4099,6 +4099,346 @@ body.has-book-cart .wa-fab {
   color: #FEF3C7;
 }
 
+/* ==========================================================================
+   V13 TIGHTER BENGALI LINE-SPACING, COMPACT BOOK CARDS, DATE RANGE PICKER
+       & DEDICATED AD CAMPAIGN LANDING PAGE LAYOUT
+   ========================================================================== */
+:root {
+  --sec-y: 18px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --sec-y: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --sec-y: 30px;
+  }
+}
+
+body {
+  line-height: 1.4;
+}
+
+h1, h2, h3, h4,
+.hero-h1,
+.hero-subheadline,
+.sec-h2,
+.enroll-left-h2,
+.service-title,
+.vs-title,
+.tl-title,
+.book-title {
+  line-height: 1.2;
+}
+
+p,
+.hero-promise,
+.sec-sub,
+.service-desc,
+.tl-desc,
+.wa-step-desc,
+.vs-desc,
+.faq-answer,
+.book-order-sub,
+.deck-card-desc {
+  line-height: 1.36;
+}
+
+.sec-h2 {
+  margin-bottom: 6px;
+}
+.sec-sub {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+.hero-promise {
+  margin-bottom: 10px;
+}
+.hero-subheadline {
+  margin-bottom: 6px;
+}
+.zoom-bullet-list,
+.enroll-steps {
+  gap: 6px;
+}
+.zoom-bullet-list li,
+.enroll-step-pill {
+  line-height: 1.3;
+}
+.faq-trigger {
+  padding-block: 11px;
+  line-height: 1.28;
+}
+.faq-answer {
+  padding-bottom: 11px;
+}
+
+/* Compact, Balanced Book Product Cards (30% shorter, crisp proportions!) */
+.books-grid {
+  gap: 8px;
+  margin: 12px auto 14px;
+}
+@media (min-width: 640px) {
+  .books-grid {
+    gap: 12px;
+  }
+}
+@media (min-width: 1024px) {
+  .books-grid {
+    gap: 14px;
+  }
+}
+
+.book-card,
+.book-combo-card {
+  border-radius: 14px;
+}
+
+.book-cover-btn,
+.book-combo-top {
+  height: 118px;
+  padding: 7px;
+}
+@media (min-width: 768px) {
+  .book-cover-btn,
+  .book-combo-top {
+    height: 142px;
+    padding: 9px;
+  }
+}
+
+.combo-mini-fan {
+  height: 64px;
+}
+@media (min-width: 640px) {
+  .combo-mini-fan {
+    height: 76px;
+  }
+}
+@media (min-width: 1024px) {
+  .combo-mini-fan {
+    height: 90px;
+  }
+}
+
+.book-body {
+  padding: 7px 8px;
+  gap: 3px;
+}
+@media (min-width: 768px) {
+  .book-body {
+    padding: 9px 11px;
+    gap: 4px;
+  }
+}
+
+.book-title {
+  font-size: 0.84rem;
+  line-height: 1.18;
+  margin: 0;
+}
+.book-sub {
+  font-size: 0.71rem;
+  line-height: 1.26;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.book-combo-card .book-sub {
+  font-size: 0.69rem;
+  line-height: 1.24;
+  -webkit-line-clamp: 2;
+}
+.combo-card-prices .combo-new-price {
+  font-size: 1.05rem;
+}
+.book-select-btn,
+.combo-card-btn {
+  padding: 6px 8px;
+  font-size: 0.74rem;
+  line-height: 1.2;
+}
+.book-price-tag {
+  font-size: 0.7rem;
+  padding: 2px 7px;
+}
+
+/* Date Range Picker inside Enrollment Form (Residential & Home Tutor) */
+.date-range-group {
+  background: #F4F9F6;
+  border: 1.5px solid var(--border-mint-strong);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+.date-range-group[hidden] {
+  display: none;
+}
+.date-range-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.date-range-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--g900);
+  line-height: 1.25;
+}
+.date-duration-pill {
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--g800);
+  color: #FDE68A;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.date-duration-pill[hidden] {
+  display: none;
+}
+.date-range-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.date-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.date-sub-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.date-input {
+  padding: 8px 9px !important;
+  font-size: 0.84rem !important;
+  min-width: 0;
+  background: #FFFFFF;
+}
+
+/* Dedicated Ad Campaign Landing Pages (/books/, /online-course/, /residential/, /non-residential/, /home-tutor/) */
+.campaign-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.campaign-main {
+  flex: 1;
+}
+.campaign-hero {
+  padding: 16px 0 24px;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(20, 108, 63, 0.09) 0%, transparent 65%),
+    linear-gradient(180deg, #FAFBF7 0%, #EDF5EF 100%);
+}
+.campaign-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (min-width: 880px) {
+  .campaign-grid {
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 26px;
+  }
+}
+.campaign-visual-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-mint-strong);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.campaign-visual-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+@media (min-width: 768px) {
+  .campaign-visual-img {
+    height: 260px;
+  }
+}
+.campaign-visual-body {
+  padding: 14px 16px;
+}
+.campaign-points {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 7px;
+}
+.campaign-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink-primary);
+}
+.campaign-fee-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #92400E;
+}
+.campaign-fee-banner.fixed {
+  background: #ECFDF3;
+  border-color: var(--g600);
+  color: var(--g900);
+}
+.campaign-switcher-strip {
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-mint);
+  padding: 16px 0;
+}
+.campaign-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.campaign-pill-link {
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--border-mint-strong);
+  background: #F6FAF7;
+  color: var(--g850);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.campaign-pill-link:hover,
+.campaign-pill-link.active {
+  background: var(--g850);
+  border-color: var(--g850);
+  color: #FFFFFF;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
