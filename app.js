@@ -624,8 +624,10 @@
     }
 
     const WHATSAPP_NUMBER = '8801799903131';
-    // Google Apps Script Web App URL (writes to Google Sheet + emails Gmail automatically)
-    const SHEET_WEBHOOK_URL = window.AL_MADINA_SHEET_WEBHOOK || '';
+    // Live Google Apps Script Web App URL (writes to Course & Book Google Sheets + emails almadinahandwriting@gmail.com)
+    const SHEET_WEBHOOK_URL =
+      window.AL_MADINA_SHEET_WEBHOOK ||
+      'https://script.google.com/macros/s/AKfycbzTQiHnA7w5aU7COyYGCTrq0UTEJmsc8YbTP2-YocHwc1WxY-rHahUX7vhQkpqp8QlodQ/exec';
 
     async function postToGoogleSheet(dataPayload) {
       if (!SHEET_WEBHOOK_URL) return false;
@@ -902,7 +904,9 @@
       localStorage.setItem('amh_book_orders', JSON.stringify(saved.slice(0, 20)));
     } catch {}
 
-    const webhookUrl = window.AL_MADINA_SHEET_WEBHOOK || '';
+    const webhookUrl =
+      window.AL_MADINA_SHEET_WEBHOOK ||
+      'https://script.google.com/macros/s/AKfycbzTQiHnA7w5aU7COyYGCTrq0UTEJmsc8YbTP2-YocHwc1WxY-rHahUX7vhQkpqp8QlodQ/exec';
     if (webhookUrl) {
       try {
         await fetch(webhookUrl, {
