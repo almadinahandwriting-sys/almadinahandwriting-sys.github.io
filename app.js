@@ -704,6 +704,11 @@
 
   let activeServiceKey = 'online';
 
+  const BN_MONTHS = [
+    'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+    'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর',
+  ];
+
   function enDigitsToBn(val) {
     const bn = '০১২৩৪৫৬৭৮৯';
     return String(val).replace(/\d/g, (d) => bn[Number(d)]);
@@ -711,8 +716,16 @@
 
   function formatDateBD(isoYmd) {
     if (!isoYmd || !/^\d{4}-\d{2}-\d{2}$/.test(isoYmd)) return '';
-    const [y, m, d] = isoYmd.split('-');
-    return `${enDigitsToBn(d)}/${enDigitsToBn(m)}/${enDigitsToBn(y)}`;
+    const [y, m, d] = isoYmd.split('-').map(Number);
+    const monthName = BN_MONTHS[m - 1] || enDigitsToBn(m);
+    return `${enDigitsToBn(d)} ${monthName} ${enDigitsToBn(y)}`;
+  }
+
+  function toIsoYmd(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
   }
 
   function calcDateRangeSummary() {
@@ -737,7 +750,7 @@
     const info = calcDateRangeSummary();
     if (info.valid) {
       dateDurationEl.hidden = false;
-      dateDurationEl.textContent = `মোট মেয়াদ: ${enDigitsToBn(info.days)} দিন`;
+      dateDurationEl.textContent = `নির্বাচিত ফ্রি টাইম: ${info.text}`;
       setFieldError('serviceDateRange', '');
     } else {
       dateDurationEl.hidden = true;
@@ -746,14 +759,26 @@
   }
 
   // Set sensible minimum date (today in local timezone)
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = toIsoYmd(new Date());
   if (startDateInput) startDateInput.min = todayIso;
   if (endDateInput) endDateInput.min = todayIso;
   startDateInput?.addEventListener('change', updateDateDurationUI);
   endDateInput?.addEventListener('change', updateDateDurationUI);
 
-  function serviceRequiresDateRange(key) {
-    return key === 'residential' || key === 'home_tutor';
+  document.querySelectorAll('[data-date-days]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const days = Number(btn.getAttribute('data-date-days')) || 25;
+      if (!startDateInput || !endDateInput) return;
+      const base = startDateInput.value ? new Date(`${startDateInput.value}T00:00:00`) : new Date();
+      if (!startDateInput.value) startDateInput.value = toIsoYmd(base);
+      const end = new Date(base.getTime() + (days - 1) * 86400000);
+      endDateInput.value = toIsoYmd(end);
+      updateDateDurationUI();
+    });
+  });
+
+  function serviceRequiresDateRange() {
+    return Boolean(dateRangeGroupEl && startDateInput && endDateInput);
   }
 
   function setActiveService(key, preferredBatch) {

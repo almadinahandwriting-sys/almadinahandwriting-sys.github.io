@@ -135,7 +135,7 @@
   <!-- Preload local UN Bangla WOFF2 fonts for zero-delay authentic Bengali rendering -->
   <link rel="preload" href="/fonts/un-bangla/un-bangla-bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/un-bangla/un-bangla-regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=13" />
+  <link rel="stylesheet" href="/styles.css?v=14" />
 </head>
 <body>
   <header class="brand-bar">
@@ -1353,21 +1353,27 @@
                 </div>
               </div>
 
-              <div class="field-group date-range-group" id="serviceDateRangeGroup" hidden>
+              <div class="field-group date-range-group" id="serviceDateRangeGroup">
                 <div class="date-range-head">
-                  <span class="date-range-title">প্রশিক্ষণের সম্ভাব্য সময়কাল (কোন তারিখ থেকে কত তারিখ) <span class="req">*</span></span>
-                  <span class="date-duration-pill" id="serviceDateDuration" hidden></span>
+                  <span class="date-range-title">কোর্স শুরুর ও ফ্রি টাইমের তারিখ (কোন মাস ও তারিখ থেকে কত তারিখ) <span class="req">*</span></span>
                 </div>
                 <div class="date-range-grid">
                   <div class="date-col">
-                    <label for="serviceStartDate" class="date-sub-label">শুরুর তারিখ</label>
+                    <label for="serviceStartDate" class="date-sub-label">শুরুর তারিখ (কোন মাস/তারিখ)</label>
                     <input id="serviceStartDate" name="startDate" type="date" class="form-input date-input" />
                   </div>
                   <div class="date-col">
-                    <label for="serviceEndDate" class="date-sub-label">শেষের তারিখ</label>
+                    <label for="serviceEndDate" class="date-sub-label">শেষের তারিখ (কত তারিখ পর্যন্ত)</label>
                     <input id="serviceEndDate" name="endDate" type="date" class="form-input date-input" />
                   </div>
                 </div>
+                <div class="date-quick-row">
+                  <span class="date-quick-lbl">দ্রুত মেয়াদ:</span>
+                  <button type="button" class="date-quick-btn" data-date-days="15">১৫ দিন</button>
+                  <button type="button" class="date-quick-btn" data-date-days="25">২৫ দিন</button>
+                  <button type="button" class="date-quick-btn" data-date-days="30">১ মাস</button>
+                </div>
+                <div class="date-duration-pill" id="serviceDateDuration" hidden></div>
                 <div class="field-error" id="err-serviceDateRange" role="alert"></div>
               </div>
 
@@ -1633,6 +1639,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=10" defer></script>
+  <script src="/app.js?v=11" defer></script>
 </body>
 </html>

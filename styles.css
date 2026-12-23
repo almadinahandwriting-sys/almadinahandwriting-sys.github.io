@@ -4294,15 +4294,45 @@ p,
   line-height: 1.25;
 }
 .date-duration-pill {
-  padding: 2px 9px;
-  border-radius: var(--r-pill);
+  margin-top: 7px;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9px;
   background: var(--g800);
   color: #FDE68A;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
+  line-height: 1.3;
 }
 .date-duration-pill[hidden] {
   display: none;
+}
+.date-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+}
+.date-quick-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.date-quick-btn {
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--g700);
+  background: #FFFFFF;
+  color: var(--g850);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.date-quick-btn:hover,
+.date-quick-btn:active {
+  background: var(--g800);
+  color: #FFFFFF;
 }
 .date-range-grid {
   display: grid;
