@@ -588,8 +588,100 @@
   });
 
   /* ========================================================================
-     10. Enrollment Form Validation + Real API Submission + WhatsApp Confirm
+     10. 4-Service Adaptive Enrollment Form + Validation + Sheet & Gmail Sync
+         Services: online (1,550 BDT), residential / non_residential / home_tutor (আলোচনা সাপেক্ষে)
      ======================================================================== */
+  const SERVICE_CONFIGS = {
+    online: {
+      idPrefix: 'AMH-ONL',
+      tag: '[অনলাইন]',
+      title: 'অনলাইন হাতের লেখা প্রশিক্ষণ',
+      modalTitle: 'অনলাইন কোর্স ভর্তি — ১,৫৫০ টাকা',
+      fee: '১,৫৫০ টাকা (ক্যাশ অন ডেলিভারি)',
+      feeShort: '১,৫৫০ টাকা',
+      negotiable: false,
+      priceLabel: 'পুরো প্যাকেজ মূল্য মাত্র',
+      priceVal: '১,৫৫০ টাকা',
+      priceSub: '(ক্যাশ অন ডেলিভারি — বই হাতে পেয়ে পেমেন্ট)',
+      namePlaceholder: 'অভিভাবকের নাম',
+      classPlaceholder: 'আপনার সন্তান কোন শ্রেণিতে পড়ে?',
+      addressPlaceholder: 'ঠিকানা (বাসা/রোড, এলাকা, জেলা)',
+      submitLabel: 'ক্লিক করে অনলাইন ভর্তি কনফার্ম করুন (১,৫৫০৳)',
+      note: 'কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই — সম্পূর্ণ ক্যাশ অন ডেলিভারি।',
+      batches: [
+        'ব্যাচ-২: নিবিড় (সপ্তাহে ৬ দিন — ২৫ ক্লাস)',
+        'ব্যাচ-১: সাপ্তাহিক (শুক্র ও শনি — ১২ ক্লাস)',
+        'আগে ১টি ফ্রি ডেমো ক্লাস করতে চাই',
+      ],
+    },
+    residential: {
+      idPrefix: 'AMH-RES',
+      tag: '[আবাসিক]',
+      title: 'আবাসিক ও প্রাতিষ্ঠানিক (মাদ্রাসা/কলেজ) প্রশিক্ষণ',
+      modalTitle: 'আবাসিক / মাদ্রাসা-কলেজ — আলোচনা সাপেক্ষে',
+      fee: 'আলোচনা সাপেক্ষে',
+      feeShort: 'আলোচনা সাপেক্ষে',
+      negotiable: true,
+      priceLabel: 'আবাসিক / প্রাতিষ্ঠানিক ফি',
+      priceVal: 'আলোচনা সাপেক্ষে',
+      priceSub: '(থাকা-খাওয়া বা মাদ্রাসা/কলেজের শিক্ষার্থী সংখ্যা অনুযায়ী আলোচনা সাপেক্ষে)',
+      namePlaceholder: 'অভিভাবক / প্রতিষ্ঠান প্রধানের নাম',
+      classPlaceholder: 'শ্রেণি বা মোট শিক্ষার্থী সংখ্যা (যেমন: ১ জন / ৩০ জন মাদ্রাসা ছাত্র)',
+      addressPlaceholder: 'মাদ্রাসা/কলেজ বা বাসার পূর্ণ ঠিকানা (এলাকা, থানা, জেলা)',
+      submitLabel: 'আবাসিক / প্রাতিষ্ঠানিক আবেদন জমা দিন',
+      note: 'ফি আলোচনা সাপেক্ষে — আবেদন জমা দিলে আমাদের টিম কল করে বিস্তারিত কথা বলবে।',
+      batches: [
+        'মাদ্রাসা / কলেজ / স্কুল দলগত প্রশিক্ষণ (অনেক শিক্ষার্থী একসাথে)',
+        'আবাসিক ব্যক্তিগত প্রশিক্ষণ (থাকা-খাওয়াসহ নিবিড় কোর্স)',
+        'আবাসিক ক্যাম্পাস ওয়ার্কশপ (সময় ও ফি আলোচনা সাপেক্ষে)',
+      ],
+    },
+    non_residential: {
+      idPrefix: 'AMH-NON',
+      tag: '[অনাবাসিক]',
+      title: 'অনাবাসিক হাতের লেখা প্রশিক্ষণ',
+      modalTitle: 'অনাবাসিক একাডেমি প্রশিক্ষণ — আলোচনা সাপেক্ষে',
+      fee: 'আলোচনা সাপেক্ষে',
+      feeShort: 'আলোচনা সাপেক্ষে',
+      negotiable: true,
+      priceLabel: 'অনাবাসিক একাডেমি ফি',
+      priceVal: 'আলোচনা সাপেক্ষে',
+      priceSub: '(সরাসরি একাডেমিতে এসে ক্লাস — সময় ও ব্যাচ অনুযায়ী আলোচনা সাপেক্ষে)',
+      namePlaceholder: 'অভিভাবক বা শিক্ষার্থীর নাম',
+      classPlaceholder: 'শিক্ষার্থীর শ্রেণি (যেমন: ৫ম শ্রেণি)',
+      addressPlaceholder: 'বর্তমান ঠিকানা (এলাকা, থানা, জেলা)',
+      submitLabel: 'অনাবাসিক প্রশিক্ষণ আবেদন জমা দিন',
+      note: 'ফি আলোচনা সাপেক্ষে — আবেদন জমা দিলে আমাদের টিম কল করে সময় ও ফি জানাবে।',
+      batches: [
+        'সকালের অনাবাসিক ব্যাচ (একাডেমিতে সরাসরি)',
+        'বিকেলের অনাবাসিক ব্যাচ (একাডেমিতে সরাসরি)',
+        'সাপ্তাহিক ছুটির দিন (শুক্র ও শনি — একাডেমিতে সরাসরি)',
+      ],
+    },
+    home_tutor: {
+      idPrefix: 'AMH-HOM',
+      tag: '[হোম টিউটর]',
+      title: 'হোম টিউটর প্রশিক্ষণ',
+      modalTitle: 'হোম টিউটর প্রশিক্ষণ — আলোচনা সাপেক্ষে',
+      fee: 'আলোচনা সাপেক্ষে',
+      feeShort: 'আলোচনা সাপেক্ষে',
+      negotiable: true,
+      priceLabel: 'হোম টিউটর ফি',
+      priceVal: 'আলোচনা সাপেক্ষে',
+      priceSub: '(বাসার লোকেশন ও সাপ্তাহিক ক্লাস অনুযায়ী আলোচনা সাপেক্ষে)',
+      namePlaceholder: 'অভিভাবকের নাম',
+      classPlaceholder: 'শিক্ষার্থীর শ্রেণি ও সংখ্যা (যেমন: ৪র্থ শ্রেণি, ১ জন)',
+      addressPlaceholder: 'বাসার পূর্ণ ঠিকানা (বাসা/রোড, এলাকা, শহর)',
+      submitLabel: 'হোম টিউটর আবেদন জমা দিন',
+      note: 'ফি আলোচনা সাপেক্ষে — আবেদন জমা দিলে আমাদের টিম কল করে টিউটর ও ফি চূড়ান্ত করবে।',
+      batches: [
+        'হোম টিউটর — সপ্তাহে ৩ দিন (বাসায় গিয়ে ১-টু-১)',
+        'হোম টিউটর — সপ্তাহে ৫–৬ দিন (দ্রুত নিবিড় কোর্স)',
+        'হোম টিউটর — সময় ও ফি আলোচনা সাপেক্ষে',
+      ],
+    },
+  };
+
   const enrollForm = document.getElementById('enrollForm');
   const submitBtn = document.getElementById('enrollSubmitBtn');
   const successBox = document.getElementById('enrollSuccess');
@@ -597,6 +689,95 @@
   const receiptSummaryEl = document.getElementById('receiptSummary');
   const receiptWaBtn = document.getElementById('receiptWaBtn');
   const resetEnrollBtn = document.getElementById('resetEnrollBtn');
+  const serviceTypeInput = document.getElementById('serviceType');
+  const servicePickBtns = Array.from(document.querySelectorAll('#servicePickerGrid [data-service-pick]'));
+  const enrollModalTitleEl = document.getElementById('enrollModalTitle');
+  const enrollPriceLabelEl = document.getElementById('enrollPriceLabel');
+  const enrollPriceValEl = document.getElementById('enrollPriceVal');
+  const enrollPriceSubEl = document.getElementById('enrollPriceSub');
+  const enrollFeeBadgeEl = document.getElementById('enrollServiceFeeBadge');
+  const enrollFormNoteEl = document.getElementById('enrollFormNote');
+
+  let activeServiceKey = 'online';
+
+  function setActiveService(key, preferredBatch) {
+    const cfg = SERVICE_CONFIGS[key] || SERVICE_CONFIGS.online;
+    activeServiceKey = SERVICE_CONFIGS[key] ? key : 'online';
+    if (serviceTypeInput) serviceTypeInput.value = activeServiceKey;
+
+    servicePickBtns.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-service-pick') === activeServiceKey;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    if (enrollModalTitleEl) enrollModalTitleEl.textContent = cfg.modalTitle;
+    if (enrollPriceLabelEl) enrollPriceLabelEl.textContent = cfg.priceLabel;
+    if (enrollPriceValEl) enrollPriceValEl.textContent = cfg.priceVal;
+    if (enrollPriceSubEl) enrollPriceSubEl.textContent = cfg.priceSub;
+    if (enrollFormNoteEl) enrollFormNoteEl.textContent = cfg.note;
+
+    if (enrollFeeBadgeEl) {
+      enrollFeeBadgeEl.classList.toggle('is-negotiable', cfg.negotiable);
+      enrollFeeBadgeEl.innerHTML = `<span>নির্বাচিত: <strong>${cfg.title}</strong></span><span class="service-fee-pill-val">${cfg.feeShort}</span>`;
+    }
+
+    const nameEl = document.getElementById('guardianName');
+    const classEl = document.getElementById('studentClass');
+    const addrEl = document.getElementById('address');
+    if (nameEl) nameEl.placeholder = cfg.namePlaceholder;
+    if (classEl) classEl.placeholder = cfg.classPlaceholder;
+    if (addrEl) addrEl.placeholder = cfg.addressPlaceholder;
+
+    if (batchSelect) {
+      batchSelect.innerHTML = '';
+      cfg.batches.forEach((optText) => {
+        const opt = document.createElement('option');
+        opt.value = optText;
+        opt.textContent = optText;
+        batchSelect.appendChild(opt);
+      });
+      if (preferredBatch && cfg.batches.includes(preferredBatch)) {
+        batchSelect.value = preferredBatch;
+      }
+    }
+
+    if (submitBtn) {
+      const span = submitBtn.querySelector('span');
+      if (span) span.textContent = cfg.submitLabel;
+      else submitBtn.textContent = cfg.submitLabel;
+    }
+  }
+
+  servicePickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-service-pick') || 'online';
+      setActiveService(key);
+    });
+  });
+
+  // Service Cards -> Instantly open form modal pre-selected to that exact service
+  document.querySelectorAll('[data-open-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-open-service') || 'online';
+      setActiveService(key);
+      if (enrollForm && successBox && !successBox.hidden) {
+        enrollForm.hidden = false;
+        successBox.hidden = true;
+      }
+      if (enrollModalShell) openFormModal(enrollModalShell);
+    });
+  });
+
+  // Ensure pricing section batch cards keep syncing with the Online service
+  batchCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const val = card.dataset.batchValue;
+      setActiveService('online', val);
+    });
+  });
+
+  setActiveService('online');
 
   function bnToEn(str) {
     const bn = '০১২৩৪৫৬৭৮৯';
@@ -632,12 +813,13 @@
     if (receiptSummaryEl) {
       receiptSummaryEl.innerHTML = '';
       const rows = [
-        ['অভিভাবকের নাম', record.guardianName],
+        ['সার্ভিস', record.serviceName || 'অনলাইন হাতের লেখা প্রশিক্ষণ'],
+        ['নাম / প্রতিষ্ঠান', record.guardianName],
         ['মোবাইল নম্বর', record.phone],
-        ['শ্রেণি', record.studentClass],
-        ['নির্বাচিত ব্যাচ', record.batch],
+        ['শ্রেণি / শিক্ষার্থী', record.studentClass],
+        ['ব্যাচ / বিবরণ', record.batchDisplay || record.batch],
         ['ঠিকানা', record.address],
-        ['প্যাকেজ ফি', record.fee || '১,৫৫০ টাকা (ক্যাশ অন ডেলিভারি)'],
+        ['ফি / মূল্য', record.fee || 'আলোচনা সাপেক্ষে'],
       ];
       rows.forEach(([k, v]) => {
         const div = document.createElement('div');
@@ -649,22 +831,29 @@
       });
     }
     if (receiptWaBtn) receiptWaBtn.href = whatsappUrl;
-    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (enrollModalShell?.classList.contains('is-modal-open')) {
+      const card = document.getElementById('enrollCard');
+      if (card) card.scrollTop = 0;
+    } else {
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   enrollForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    const cfg = SERVICE_CONFIGS[activeServiceKey] || SERVICE_CONFIGS.online;
     const guardianName = (document.getElementById('guardianName')?.value || '').trim();
     const rawPhone = (document.getElementById('phone')?.value || '').trim();
     const phone = normalizeBDPhone(rawPhone);
     const address = (document.getElementById('address')?.value || '').trim();
     const studentClass = (document.getElementById('studentClass')?.value || '').trim();
-    const batch = document.getElementById('batch')?.value || 'ব্যাচ-২: নিবিড় (সপ্তাহে ৬ দিন — ২৫ ক্লাস)';
+    const rawBatch = document.getElementById('batch')?.value || cfg.batches[0];
+    const taggedBatch = `${cfg.tag} ${rawBatch}`;
 
     let hasError = false;
     if (guardianName.length < 2) {
-      setFieldError('guardianName', 'অভিভাবকের নাম লিখুন');
+      setFieldError('guardianName', 'নাম বা প্রতিষ্ঠানের নাম লিখুন');
       hasError = true;
     } else setFieldError('guardianName', '');
 
@@ -679,7 +868,7 @@
     } else setFieldError('address', '');
 
     if (studentClass.length < 1) {
-      setFieldError('studentClass', 'শ্রেণি লিখুন');
+      setFieldError('studentClass', 'শ্রেণি বা শিক্ষার্থী সংখ্যা লিখুন');
       hasError = true;
     } else setFieldError('studentClass', '');
 
@@ -691,11 +880,13 @@
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'আবেদন জমা হচ্ছে...';
+      const span = submitBtn.querySelector('span');
+      if (span) span.textContent = 'আবেদন জমা হচ্ছে...';
+      else submitBtn.textContent = 'আবেদন জমা হচ্ছে...';
     }
 
     const WHATSAPP_NUMBER = '8801799903131';
-    // Live Google Apps Script Web App URL (writes to Course & Book Google Sheets + emails almadinahandwriting@gmail.com)
+    // Live Google Apps Script Web App URL (writes to Course/Services & Book Google Sheets + emails almadinahandwriting@gmail.com)
     const SHEET_WEBHOOK_URL =
       window.AL_MADINA_SHEET_WEBHOOK ||
       'https://script.google.com/macros/s/AKfycbzTQiHnA7w5aU7COyYGCTrq0UTEJmsc8YbTP2-YocHwc1WxY-rHahUX7vhQkpqp8QlodQ/exec';
@@ -723,16 +914,19 @@
     } else {
       randNum = Math.floor(1000 + Math.random() * 9000);
     }
-    const id = `AMH-2026-${randNum}`;
+    const id = `${cfg.idPrefix}-${randNum}`;
     const record = {
       type: 'enrollment',
+      serviceType: activeServiceKey,
+      serviceName: cfg.title,
       id,
       guardianName,
       phone,
       address,
       studentClass,
-      batch,
-      fee: '১,৫৫০ টাকা (ক্যাশ অন ডেলিভারি)',
+      batch: taggedBatch,
+      batchDisplay: rawBatch,
+      fee: cfg.fee,
       status: 'নতুন',
       createdAt: new Date().toISOString(),
     };
@@ -746,12 +940,13 @@
     await postToGoogleSheet(record);
 
     const waText =
-      `আসসালামু আলাইকুম, আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমিতে ভর্তি কনফার্ম করতে চাই।\n` +
+      `আসসালামু আলাইকুম, আল মদিনা হাতের লেখা প্রশিক্ষণ একাডেমির "${cfg.title}" সার্ভিসের জন্য আবেদন করেছি।\n` +
       `রেজিস্ট্রেশন আইডি: ${id}\n` +
-      `অভিভাবকের নাম: ${guardianName}\n` +
+      `নাম/প্রতিষ্ঠান: ${guardianName}\n` +
       `মোবাইল: ${phone}\n` +
-      `শ্রেণি: ${studentClass}\n` +
-      `ব্যাচ: ${batch}\n` +
+      `শ্রেণি/শিক্ষার্থী: ${studentClass}\n` +
+      `ব্যাচ/ধরন: ${rawBatch}\n` +
+      `ফি: ${cfg.fee}\n` +
       `ঠিকানা: ${address}`;
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 
@@ -760,7 +955,9 @@
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'ক্লিক করে ভর্তি কনফার্ম করুন।';
+        const span = submitBtn.querySelector('span');
+        if (span) span.textContent = cfg.submitLabel;
+        else submitBtn.textContent = cfg.submitLabel;
       }
     }
   });
@@ -768,6 +965,7 @@
   resetEnrollBtn?.addEventListener('click', () => {
     if (!enrollForm || !successBox) return;
     enrollForm.reset();
+    setActiveService(activeServiceKey);
     enrollForm.hidden = false;
     successBox.hidden = true;
     document.getElementById('guardianName')?.focus();
