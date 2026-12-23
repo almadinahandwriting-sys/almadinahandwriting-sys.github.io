@@ -3856,6 +3856,9 @@ textarea.form-input {
 body.has-book-cart .sticky-cta-bar {
   display: none !important;
 }
+body.has-book-cart .wa-fab {
+  bottom: 78px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
