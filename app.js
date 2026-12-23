@@ -95,19 +95,33 @@
     poster: videoTabs[0]?.dataset.videoPoster || '/assets/fb/reel_main.webp',
     url: videoTabs[0]?.dataset.videoUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/',
     quote: videoTabs[0]?.dataset.videoQuote || '',
+    ratio: videoTabs[0]?.dataset.videoRatio || '16/9',
   };
   let videoMounted = false;
 
-  function buildEmbedUrl(baseEmbed, autoplay) {
+  function buildEmbedUrl(baseEmbed, autoplay, width, height) {
     if (!baseEmbed) return '';
-    const cleaned = baseEmbed.replace(/&autoplay=(true|false|1|0)/gi, '');
+    let cleaned = baseEmbed
+      .replace(/&autoplay=(true|false|1|0)/gi, '')
+      .replace(/&width=\d+/gi, '')
+      .replace(/&height=\d+/gi, '');
+    if (width && height) {
+      cleaned += `&width=${width}&height=${height}`;
+    }
     return autoplay ? `${cleaned}&autoplay=true` : cleaned;
   }
 
   function mountMainVideoIframe(autoplay = false) {
     if (!mainVideoStage || !activeVideo.embed) return;
     videoMounted = true;
+    const isPortrait = activeVideo.ratio === '9/16';
+    mainVideoStage.classList.toggle('is-portrait', isPortrait);
     mainVideoStage.innerHTML = '';
+
+    // Measure final stage box AFTER aspect-ratio class update so Facebook receives exact W x H
+    const rect = mainVideoStage.getBoundingClientRect();
+    const w = Math.max(220, Math.round(rect.width || (isPortrait ? 340 : 784)));
+    const h = Math.max(124, Math.round(rect.height || (isPortrait ? Math.round((w * 16) / 9) : Math.round((w * 9) / 16))));
 
     const loader = document.createElement('div');
     loader.className = 'video-loading-shimmer';
@@ -117,7 +131,10 @@
 
     const iframe = document.createElement('iframe');
     iframe.className = 'video-iframe is-loading';
-    iframe.src = buildEmbedUrl(activeVideo.embed, autoplay);
+    iframe.src = buildEmbedUrl(activeVideo.embed, autoplay, w, h);
+    iframe.width = String(w);
+    iframe.height = String(h);
+    iframe.setAttribute('scrolling', 'no');
     iframe.title = 'আল মদিনা একাডেমি ভিডিও';
     iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen; web-share';
     iframe.allowFullscreen = true;
@@ -163,6 +180,7 @@
         poster: tab.dataset.videoPoster || '/assets/fb/reel_main.webp',
         url: tab.dataset.videoUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/',
         quote: tab.dataset.videoQuote || '',
+        ratio: tab.dataset.videoRatio || '16/9',
       };
       if (mainVideoQuote) mainVideoQuote.textContent = activeVideo.quote;
       if (mainVideoFbLink) mainVideoFbLink.href = activeVideo.url;
@@ -462,10 +480,22 @@
     if (!card || card === activeReelCard) return;
     stopInlineReel();
 
+    const mediaBox = card.querySelector('.reel-media-box') || card;
     activeReelCard = card;
     card.classList.add('is-inline-playing');
     if (reelMarqueeTrack) {
       reelMarqueeTrack.classList.add('is-playing');
+    }
+
+    // Measure final mediaBox dimensions AFTER .is-inline-playing applies any aspect-ratio rule
+    const ratio = card.dataset.reelRatio || '16/9';
+    const rect = mediaBox.getBoundingClientRect();
+    const w = Math.max(220, Math.round(rect.width || 320));
+    let h = Math.round(rect.height || 0);
+    if (!h) {
+      if (ratio === '9/16') h = Math.round((w * 16) / 9);
+      else if (ratio === '1/1') h = w;
+      else h = Math.round((w * 9) / 16);
     }
 
     const player = document.createElement('div');
@@ -488,13 +518,17 @@
     loader.innerHTML = '<span class="video-spinner"></span><span style="font-size:0.78rem;">লোড হচ্ছে...</span>';
     player.appendChild(loader);
 
-    const cardWidth = Math.max(196, Math.round(card.clientWidth || 210));
-    const baseEmbed = card.dataset.reelEmbed || '';
-    const embedSrc = baseEmbed + (baseEmbed.includes('width=') ? '' : `&width=${cardWidth}`);
+    const baseEmbed = (card.dataset.reelEmbed || '')
+      .replace(/&width=\d+/gi, '')
+      .replace(/&height=\d+/gi, '');
+    const embedSrc = `${baseEmbed}&width=${w}&height=${h}`;
 
     const iframe = document.createElement('iframe');
     iframe.className = 'reel-inline-iframe is-loading';
     iframe.src = embedSrc;
+    iframe.width = String(w);
+    iframe.height = String(h);
+    iframe.setAttribute('scrolling', 'no');
     iframe.title = card.dataset.reelTitle || 'ভিডিও';
     iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen; web-share';
     iframe.allowFullscreen = true;
@@ -504,23 +538,16 @@
     });
     player.appendChild(iframe);
 
-    const fbLink = document.createElement('a');
-    fbLink.className = 'reel-inline-fb';
-    fbLink.href = card.dataset.reelUrl || 'https://www.facebook.com/share/v/1F3Tr95J1q/';
-    fbLink.target = '_blank';
-    fbLink.rel = 'noopener noreferrer';
-    fbLink.textContent = 'Facebook-এ বড় করে দেখুন ↗';
-    player.appendChild(fbLink);
-
-    card.appendChild(player);
+    mediaBox.appendChild(player);
   }
 
   document.querySelectorAll('.reel-card').forEach((card) => {
     card.addEventListener('click', (e) => {
-      if (e.target.closest('.reel-inline-player')) return;
+      if (e.target.closest('.reel-inline-player') || e.target.closest('a')) return;
       startInlineReel(card);
     });
     card.addEventListener('keydown', (e) => {
+      if (e.target.closest('a')) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         startInlineReel(card);
@@ -643,7 +670,7 @@
       priceVal: '১,৫৫০ টাকা',
       priceSub: '(মাসে ২৪ দিন Zoom সরাসরি অনলাইন ক্লাস • ক্যাশ অন ডেলিভারি)',
       namePlaceholder: 'শিক্ষার্থী বা অভিভাবকের নাম',
-      classPlaceholder: 'শিক্ষার্থীর বয়স / শ্রেণি (১২–৪০ বছর)',
+      classPlaceholder: 'শিক্ষার্থীর বয়স / শ্রেণি (সকলের জন্য উন্মুক্ত)',
       addressPlaceholder: 'ঠিকানা (বাসা/রোড, এলাকা, জেলা)',
       submitLabel: 'অনলাইন প্রশিক্ষণে আবেদন কনফার্ম করুন (১,৫৫০৳)',
       note: 'কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই — আবেদন জমা দিলে আমাদের টিম কল করে নিশ্চিত করবে।',
@@ -686,7 +713,7 @@
       priceVal: 'আলোচনা সাপেক্ষে',
       priceSub: '(নির্ধারিত ক্লাসের মাধ্যমে একাডেমিতে উপস্থিত হয়ে প্রশিক্ষণ — আলোচনা সাপেক্ষে)',
       namePlaceholder: 'শিক্ষার্থী বা অভিভাবকের নাম',
-      classPlaceholder: 'শিক্ষার্থীর বয়স / শ্রেণি (১২–৪০ বছর)',
+      classPlaceholder: 'শিক্ষার্থীর বয়স / শ্রেণি (সকলের জন্য উন্মুক্ত)',
       addressPlaceholder: 'বর্তমান ঠিকানা (এলাকা, থানা, জেলা)',
       submitLabel: 'অনাবাসিক প্রশিক্ষণ আবেদন জমা দিন',
       note: 'ফি আলোচনা সাপেক্ষে — আবেদন জমা দিলে আমাদের টিম কল করে সময় ও ফি জানাবে।',
